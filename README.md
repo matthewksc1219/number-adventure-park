@@ -23,3 +23,7 @@ A trilingual (Traditional Chinese / Simplified Chinese / English) number-learnin
 
 # 奇幻数字探险乐园（简体中文）
 为 K1–P3 学童（特别照顾 SEN 学童）设计的三语数字与英文学习 WebApp：数字 1–100、六种题型、本地 AI 分析、可选自带 AI Agent（免费与本地优先）、无广告、离线可用，进度只存在装置内。
+
+## 授權
+
+MIT License 開源，冇廣告版、免費、任何人都可以用。見 [LICENSE](LICENSE)。
