@@ -1249,6 +1249,9 @@ html[lang="en"] .parent-jump a{font-size:16px}
       <button type="button" class="feature-card" id="goBreathBtn">
         <span class="f-emoji">☁️</span><b>深呼吸冷靜角</b><span>攰攰哋就休息吓啦</span>
       </button>
+      <button type="button" class="feature-card" id="goMoreBtn">
+        <span class="f-emoji">🎡</span><b>更多玩法</b><span>每日一數、百數表、估數、口訣、雙人友誼</span>
+      </button>
         </div>
         <h2 class="section-title">🎡 揀一個探險區開始啦！</h2>
         <div class="level-grid" id="levelGrid"></div>
@@ -1406,7 +1409,7 @@ html[lang="en"] .parent-jump a{font-size:16px}
     <div class="guide-bar"><div class="guide-step now"><b>而家做咩</b>睇能力、試點同趨勢</div><div class="guide-step"><b>撳邊度</b>針對練習／生成教材</div><div class="guide-step"><b>做完去邊</b>匯出摘要或返首頁</div></div>
 
     <nav class="parent-jump" aria-label="進階模式快速前往">
-      <a href="#aiCard">🤖 AI 分析</a><a href="#abilityCard">🧭 能力地圖</a><a href="#agentCard">🔑 AI Agent</a><a href="#pilotCard">🗓️ 試點</a><a href="#teacherCard">📝 工作紙</a><a href="#compareCard">🔎 產品比較</a><a href="#exportCard">💾 匯出</a>
+      <a href="#aiCard">🤖 AI 分析</a><a href="#trendCard">📈 趨勢圖</a><a href="#certCard">🏆 成就證書</a><a href="#teachCard">🧑‍🏫 教學中心</a><a href="#abilityCard">🧭 能力地圖</a><a href="#agentCard">🔑 AI Agent</a><a href="#pilotCard">🗓️ 試點</a><a href="#teacherCard">📝 工作紙</a><a href="#compareCard">🔎 產品比較</a><a href="#exportCard">💾 匯出</a>
     </nav>
     <section class="card parent-card" id="aiCard">
       <h3>🤖 AI 分析（本機規則，無 Key 都用到）</h3>
@@ -1573,8 +1576,21 @@ html[lang="en"] .parent-jump a{font-size:16px}
       </div>
     </section>
   </main>
+
+  <!-- ===== 更多玩法 ===== -->
+  <main id="moreScreen" class="hidden" data-no-translate>
+    <div class="screen-head">
+      <button type="button" class="tool-btn jelly-btn btn-ghost" data-go-home style="color:var(--ink)" id="moreBackBtn">🏠</button>
+      <h2 id="moreTitle">🎡</h2>
+      <span class="pill">⭐ <span class="star-mirror">0</span></span><span class="pill coin-pill">🪙 <span class="coin-mirror">0</span></span>
+    </div>
+    <div id="moreHub"></div>
+    <div id="morePanelHost"></div>
+    <p class="version-line" id="moreVersionLine"></p>
+  </main>
 </div>
 
+<div id="noticeHost" data-no-translate></div>
 <nav class="bottom-nav" aria-label="主要導航">
   <button type="button" data-nav="home" class="active"><span class="nav-ico">🏠</span>首頁</button>
   <button type="button" data-nav="adventure"><span class="nav-ico">🎡</span>探險區</button>
@@ -3677,48 +3693,7 @@ function downloadTextFile(filename,text,type){
 }
 function downloadPrintable(){
   if(!lastPrintHTML)generateWorksheet();
-  var html='<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><title>'+esc(lastPrintTitle)+'</title><style>body{font-family:"PingFang HK","Microsoft JhengHei",sans-serif;font-size:18px;line-height:1.6;color:#222;margin:24px}.print-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.print-card{border:2.5px solid #6847c4;border-radius:18px;padding:14px;text-align:center;break-inside:avoid}.pc-num{font-size:52px;font-weight:900}.print-questions{font-size:20px;line-height:2}.answer-page{break-before:page;margin-top:28px;border-top:3px dashed #999;padding-top:18px}@media print{body{margin:12mm}}</style></head><body>'+lastPrintHTML+'
-<!-- update-check:start -->
-<script>
-(function(){try{
-var CUR="1.0.0",REPO="matthewksc1219/number-adventure-park",REMOTE=0;
-var K="uc2_"+REPO.replace(/\W/g,"_");
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(K+k);localStorage.setItem(K+k,v)}catch(e){return null}}
-function lang(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/lang|locale|language/i.test(k)){var v=localStorage.getItem(k)||"";if(/en/i.test(v))return"en";if(/hans|zh-cn|sc/i.test(v))return"zh-Hans";if(/hant|zh/i.test(v))return"zh-Hant"}}}catch(e){}
-var l=(document.documentElement.lang||"").toLowerCase();if(l.indexOf("en")===0)return"en";if(l.indexOf("hans")>-1||l==="zh-cn")return"zh-Hans";return"zh-Hant"}
-var T={"zh-Hant":{t:"有新版本",u:"立即更新",l:"稍後提醒",s:"跳過此版",c:"關閉",f:"檢查頻率",d:"每日",w:"每週",o:"關閉檢查"},
-"zh-Hans":{t:"有新版本",u:"立即更新",l:"稍后提醒",s:"跳过此版",c:"关闭",f:"检查频率",d:"每日",w:"每周",o:"关闭检查"},
-"en":{t:"New version available",u:"Update now",l:"Remind me later",s:"Skip this version",c:"Close",f:"Check frequency",d:"Daily",w:"Weekly",o:"Off"}};
-function cmp(a,b){a=a.replace(/^v/,"").split(".").map(Number);b=b.replace(/^v/,"").split(".").map(Number);for(var i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)-(b[i]||0)}return 0}
-function show(info){if(document.getElementById("uc2-banner"))return;var L=lang(),t=T[L];
-var notes=(info.notes&&(info.notes[L]||info.notes["zh-Hant"]))||"";
-var bar=document.createElement("div");bar.id="uc2-banner";bar.setAttribute("role","status");bar.setAttribute("aria-live","polite");
-bar.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#123332;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:16px;line-height:1.5;max-width:720px;margin:0 auto";
-function btn(label,fn,primary){var b=document.createElement("button");b.textContent=label;b.style.cssText="min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.5);cursor:pointer;font-size:16px;"+(primary?"background:#f59e0b;color:#111;border-color:transparent;font-weight:700":"background:transparent;color:#fff");b.onclick=fn;return b}
-var head=document.createElement("div");head.style.cssText="font-weight:700;font-size:18px";head.textContent="🔔 "+t.t+" v"+info.version;
-var body=document.createElement("div");body.textContent=notes;body.style.margin="4px 0 10px";
-var row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
-row.appendChild(btn(t.u,function(){if(info.url&&REMOTE){window.open(info.url,"_blank","noopener")}else{location.reload()}},true));
-row.appendChild(btn(t.l,function(){ls("_snooze",String(Date.now()+7*864e5));bar.remove()}));
-row.appendChild(btn(t.s,function(){ls("_skip",info.version);bar.remove()}));
-var freq=ls("_freq")||"daily";
-var fb=btn(t.f+": "+(freq==="weekly"?t.w:freq==="off"?t.o:t.d),function(){var n=freq==="daily"?"weekly":freq==="weekly"?"off":"daily";ls("_freq",n);fb.textContent=t.f+": "+(n==="weekly"?t.w:n==="off"?t.o:t.d);freq=n});
-row.appendChild(fb);
-row.appendChild(btn("✕ "+t.c,function(){bar.remove()}));
-bar.appendChild(head);if(notes)bar.appendChild(body);bar.appendChild(row);document.body.appendChild(bar)}
-function check(){var freq=ls("_freq")||"daily";if(freq==="off")return;
-var last=+ls("_last")||0,span=freq==="weekly"?7*864e5:864e5;if(Date.now()-last<span)return;
-var urls=[];if(location.protocol==="http:"||location.protocol==="https:")urls.push("version.json");
-if(!urls.length)return;ls("_last",String(Date.now()));
-(function next(i){if(i>=urls.length)return;fetch(urls[i],{cache:"no-store",credentials:"omit"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(info){
-if(!info||!info.version||cmp(info.version,CUR)<=0)return;
-if(ls("_skip")===info.version)return;if(Date.now()<(+ls("_snooze")||0))return;show(info)}).catch(function(){next(i+1)})})(0)}
-window.UpdateCheck={checkNow:function(){ls("_last","0");check()},setFrequency:function(f){ls("_freq",f)},current:CUR};
-setTimeout(check,2500);
-}catch(e){}})();
-</script>
-<!-- update-check:end -->
-</body></html>';
+  var html='<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><title>'+esc(lastPrintTitle)+'</title><style>body{font-family:"PingFang HK","Microsoft JhengHei",sans-serif;font-size:18px;line-height:1.6;color:#222;margin:24px}.print-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.print-card{border:2.5px solid #6847c4;border-radius:18px;padding:14px;text-align:center;break-inside:avoid}.pc-num{font-size:52px;font-weight:900}.print-questions{font-size:20px;line-height:2}.answer-page{break-before:page;margin-top:28px;border-top:3px dashed #999;padding-top:18px}@media print{body{margin:12mm}}</style></head><body>'+lastPrintHTML+'</body></html>';
   if(downloadTextFile(lastPrintTitle+"-"+todayStr()+".html",html,"text/html;charset=utf-8"))toast("⬇️ 可列印 HTML 已下載，開啟後用瀏覽器列印就得。");
 }
 function csvCell(v){return '"'+String(v===undefined||v===null?"":v).replace(/"/g,'""')+'"'}
@@ -4979,6 +4954,994 @@ renderHome();
 applyMode();
 applyLanguage();
 refreshVoices();
+</script>
+<style>
+/* ===== 更多玩法／家長進階新功能 ===== */
+.more-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:18px 0}
+.more-hub-card{border:3px solid #eadcff;background:var(--card-solid);border-radius:28px;padding:22px 18px;text-align:left;color:var(--ink);min-height:150px;box-shadow:0 6px 0 #e3d2ff}
+.more-hub-card .f-emoji{font-size:42px;display:block;line-height:1.1}
+.more-hub-card b{font-size:23px;display:block;margin:8px 0 4px}
+.more-hub-card span{font-size:18px;color:var(--muted);font-weight:700;line-height:1.5}
+.more-panel{padding:24px;margin:18px 0}
+.more-panel h3{font-size:28px;margin:0 0 8px}
+.more-note{font-size:18px;color:var(--muted);font-weight:700;line-height:1.7;margin:6px 0 14px}
+.more-actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.chip-btn{border:3px solid #eadcff;background:var(--card-solid);color:var(--ink);border-radius:999px;padding:10px 20px;font-size:18px;font-weight:900;min-height:56px}
+.chip-btn[aria-pressed="true"]{background:#fff0f7;border-color:var(--pink-d);color:var(--pink-d)}
+.daily-num-big{font-size:clamp(72px,16vw,120px);font-weight:900;line-height:1;text-align:center;color:var(--purple-d)}
+.daily-num-words{text-align:center;font-size:24px;font-weight:900;line-height:1.6}
+.ten-frame-mini{display:grid;grid-template-columns:repeat(5,52px);gap:8px;justify-content:center;margin:16px auto}
+.ten-frame-mini i{width:52px;height:52px;border:3px solid var(--purple);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;font-style:normal;background:var(--card-solid)}
+.ten-frame-mini i.on{background:#fff0f7}
+.place-blocks{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-end;margin:16px 0}
+.tens-block{display:grid;grid-template-rows:repeat(10,13px);gap:2px}
+.tens-block i{width:26px;height:13px;background:var(--blue);border-radius:4px;display:block}
+.ones-block{display:grid;grid-template-columns:repeat(3,22px);gap:4px}
+.ones-block i{width:22px;height:22px;background:var(--orange);border-radius:6px;display:block}
+.place-label{text-align:center;font-weight:900;font-size:18px;color:var(--muted)}
+.opt-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
+.more-opt{border:3px solid #eadcff;background:var(--card-solid);color:var(--ink);border-radius:24px;padding:18px 12px;font-size:24px;font-weight:900;min-height:76px;box-shadow:0 5px 0 #e3d2ff}
+.more-opt.correct{background:#e6f7ec;border-color:var(--green-d);color:var(--green-d)}
+.more-opt.gentle{opacity:.45}
+.more-feedback{font-size:21px;font-weight:900;line-height:1.6;min-height:34px;margin:12px 0}
+.hundred-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:16px 0}
+.hundred-cell{border:2px solid #eadcff;background:var(--card-solid);color:var(--ink);border-radius:12px;min-height:52px;font-size:19px;font-weight:900;padding:2px 0}
+.hundred-cell small{display:block;font-size:12px;line-height:1;color:var(--muted)}
+.hundred-cell.odd{background:#fff0f7}.hundred-cell.even{background:#e8f6fd}
+.hundred-cell.sel{outline:4px solid var(--purple-d);outline-offset:1px}
+.hundred-cell.plus1{box-shadow:inset 0 0 0 4px var(--green-d)}
+.hundred-cell.plus10{box-shadow:inset 0 0 0 4px var(--orange-d)}
+.hundred-detail{background:var(--card-solid);border:3px solid #eadcff;border-radius:24px;padding:18px;font-size:20px;font-weight:800;line-height:1.7}
+.jar-box{border:5px solid var(--blue);border-radius:28px 28px 36px 36px;background:rgba(255,255,255,.55);padding:18px;min-height:190px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;justify-content:center;font-size:34px;line-height:1.25}
+.jar-box .candy{transition:transform .15s,opacity .15s}
+.jar-box .candy.counted{transform:scale(1.35);filter:drop-shadow(0 0 6px var(--yellow))}
+.jar-box .candy.dim{opacity:.35}
+.stepper{display:flex;align-items:center;justify-content:center;gap:16px;margin:16px 0}
+.stepper .step-val{font-size:56px;font-weight:900;min-width:110px;text-align:center}
+.stepper button{width:72px;height:72px;border-radius:50%;border:none;font-size:36px;font-weight:900;color:#fff;background:linear-gradient(180deg,#6847c4,#5538a8);box-shadow:0 6px 0 var(--purple-d)}
+.balance-wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin:20px 0}
+.balance-pan{background:var(--card-solid);border:3px solid #eadcff;border-radius:24px;padding:16px;text-align:center;transition:transform .5s}
+.balance-pan .pan-num{font-size:56px;font-weight:900;line-height:1.1}
+.balance-beam{text-align:center;font-size:44px}
+body.reduce-motion .balance-pan{transition:none}
+.chant-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:16px 0}
+.chant-card{border:3px solid #eadcff;background:var(--card-solid);border-radius:24px;padding:16px;color:var(--ink);text-align:left}
+.chant-card .chant-num{font-size:40px;font-weight:900;color:var(--purple-d)}
+.chant-card .chant-line{font-size:20px;font-weight:900;line-height:1.55;margin:6px 0}
+.chant-card .chant-en{font-size:18px;color:var(--muted);font-weight:800}
+.duo-turn{text-align:center;font-size:26px;font-weight:900;margin:14px 0}
+.duo-hearts{text-align:center;font-size:30px;letter-spacing:6px;margin:8px 0}
+.trend-svg{width:100%;height:auto;display:block}
+.trend-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:18px;font-weight:800;margin:10px 0}
+.cert-preview{border:6px double var(--yellow-d);border-radius:28px;background:#fffdf4;color:#453816;padding:34px 26px;text-align:center;margin:18px 0}
+.cert-preview .cert-title{font-size:34px;font-weight:900}
+.cert-preview .cert-name{font-size:44px;font-weight:900;color:var(--purple-d);margin:14px 0}
+.cert-preview p{font-size:20px;font-weight:800;line-height:1.7}
+.milestone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.milestone-card{border:3px solid #eadcff;background:var(--card-solid);border-radius:24px;padding:18px;color:var(--ink);text-align:left;min-height:130px}
+.milestone-card b{font-size:21px;display:block;margin:6px 0}
+.milestone-card span{font-size:18px;color:var(--muted);font-weight:700;line-height:1.5}
+.milestone-card.locked{opacity:.55}
+.milestone-card[aria-pressed="true"]{border-color:var(--yellow-d);background:#fff6d8}
+.teach-list{font-size:19px;font-weight:700;line-height:1.8;padding-left:26px}
+.check-list{list-style:none;padding:0;font-size:19px;font-weight:700;line-height:1.9}
+.check-list li::before{content:"☐ ";font-size:22px}
+.notice-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(680px,calc(100vw - 24px));z-index:70;background:var(--card-solid);border:3px solid var(--purple);border-radius:26px;box-shadow:0 14px 34px rgba(74,53,102,.28);padding:16px 18px}
+.notice-bar .notice-title{font-size:21px;font-weight:900;line-height:1.45}
+.notice-bar .notice-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.notice-bar .notice-actions button{min-height:56px}
+.bell-wrap{position:relative;display:inline-flex}
+.bell-badge{position:absolute;top:-8px;right:-6px;background:var(--pink-d);color:#fff;border-radius:999px;min-width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;padding:0 6px}
+.notice-center{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(680px,calc(100vw - 24px));max-height:62dvh;overflow:auto;z-index:71;background:var(--card-solid);border:3px solid var(--purple);border-radius:26px;box-shadow:0 14px 34px rgba(74,53,102,.28);padding:18px}
+.notice-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:2px dashed #eadcff;padding:12px 0;font-size:19px;font-weight:800}
+.notice-item:last-child{border-bottom:none}
+.version-line{font-size:18px;color:var(--muted);font-weight:800;text-align:center;margin:14px 0}
+@media (max-width:560px){
+  .topbar{flex-wrap:wrap;row-gap:8px;column-gap:6px;padding:8px}
+  .topbar .spacer{display:none}
+  .topbar .pill{padding:5px 10px}
+  #noticeBellBtn{padding:8px 12px}
+  .notice-bar{padding:12px 14px}
+  .notice-bar .notice-title{font-size:19px}
+  .notice-bar .notice-actions{gap:8px;margin-top:8px}
+  .notice-bar .notice-actions button{min-height:50px;padding:8px 18px;font-size:18px}
+  .hundred-cell{min-height:44px;font-size:16px;border-radius:9px}
+  .hundred-grid{gap:3px}
+  .more-panel{padding:18px 14px}
+  .ten-frame-mini{grid-template-columns:repeat(5,46px)}
+  .ten-frame-mini i{width:46px;height:46px}
+  .balance-pan .pan-num{font-size:42px}
+}
+@media print{
+  .notice-bar,.notice-center{display:none!important}
+  .print-hundred{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+  .print-chants{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .print-chant{border:2.5px solid #6847c4;border-radius:18px;padding:14px;break-inside:avoid}
+  .print-cert{border:8px double #8a5f00;border-radius:28px;padding:48px 36px;text-align:center;background:#fffdf4}
+}
+</style>
+<script>
+/* ===== 更多玩法＋家長進階 =====
+   全部收埋喺「更多玩法」同家長進階區；兒童首頁唔加嘢。舊進度沿用同一儲存 key，more 欄位自動補上。
+   零外部請求：只有喺 GitHub Pages（*.github.io）先溫和檢查同源 version.json，失敗靜靜哋算。 */
+var APP_VERSION="2.0.0";
+var MORE_PREF_KEY="numberAdventurePark_more_v1";
+function morePrefs(){
+  try{return Object.assign({skippedVersion:"",mutedDate:"",guideSeen:false},JSON.parse(window.localStorage.getItem(MORE_PREF_KEY)||"{}"))}catch(e){return{skippedVersion:"",mutedDate:"",guideSeen:false}}
+}
+function saveMorePrefs(p){try{window.localStorage.setItem(MORE_PREF_KEY,JSON.stringify(p))}catch(e){}}
+function ensureMore(p){
+  p=p||profile();
+  if(!p.more||typeof p.more!=="object")p.more={};
+  var m=p.more;
+  if(!m.dailyNum||typeof m.dailyNum!=="object")m.dailyNum={claimed:{},collected:{}};
+  if(!m.dailyNum.claimed)m.dailyNum.claimed={};
+  if(!m.dailyNum.collected)m.dailyNum.collected={};
+  if(!m.duo||typeof m.duo!=="object")m.duo={rounds:0};
+  m.duo.rounds=Math.max(0,Math.floor(numOr(m.duo.rounds,0)));
+  if(!m.certs||typeof m.certs!=="object")m.certs={};
+  if(!m.plays||typeof m.plays!=="object")m.plays={estimate:0,balance:0};
+  if(!m.skillSnapshots||typeof m.skillSnapshots!=="object")m.skillSnapshots={};
+  return m;
+}
+function T(hans,en,hant){return aiT(hans,en,hant)}
+function speechRowHTML(n){
+  return '<div class="more-actions" role="group" aria-label="'+esc(T("三语朗读","Read in three languages","三語朗讀"))+'">'
+    +'<button type="button" class="big-btn jelly-btn btn-pink" data-more-speak="cantonese" data-n="'+n+'">🔊 '+T("广东话","Cantonese","廣東話")+'</button>'
+    +'<button type="button" class="big-btn jelly-btn btn-orange" data-more-speak="mandarin" data-n="'+n+'">🔊 '+T("普通话","Mandarin","普通話")+'</button>'
+    +'<button type="button" class="big-btn jelly-btn btn-blue" data-more-speak="english" data-n="'+n+'">🔊 English</button></div>';
+}
+function placeBlocksHTML(n){
+  if(n<=10){
+    var cells="";for(var i=1;i<=10;i++)cells+='<i class="'+(i<=n?"on":"")+'">'+(i<=n?"🍎":"")+"</i>";
+    return '<div class="ten-frame-mini" aria-label="'+esc(T("十格阵","Ten-frame","十格陣"))+" "+n+'">'+cells+"</div>"
+      +'<p class="place-label">'+T("十格阵：数一数有几多粒苹果","Ten-frame: count the apples","十格陣：數一數有幾多粒蘋果")+"</p>";
+  }
+  var tens=Math.floor(n/10),ones=n%10,html='<div class="place-blocks">';
+  for(var t=0;t<tens;t++){html+='<div><div class="tens-block">';for(var k=0;k<10;k++)html+="<i></i>";html+='</div><div class="place-label">10</div></div>'}
+  if(ones){html+='<div><div class="ones-block">';for(var o=0;o<ones;o++)html+="<i></i>";html+='</div><div class="place-label">'+ones+"</div></div>"}
+  html+="</div>";
+  html+='<p class="place-label">'+tens+" "+T("条十","tens","條十")+" ＋ "+ones+" "+T("粒一","ones","粒一")+" ＝ "+n+"</p>";
+  return html;
+}
+function printMore(title,html){
+  lastPrintTitle=title;lastPrintHTML=html;
+  var area=$("printArea");area.innerHTML=html;area.classList.remove("hidden");
+  setTimeout(function(){area.scrollIntoView({behavior:"smooth",block:"start"})},80);
+  toast(T("预览已生成在下方，可用浏览器打印，或下载可打印 HTML。","Preview is below. Print from your browser or download the printable HTML.","預覽已生成喺下方，可用瀏覽器列印，或下載可列印 HTML。"));
+}
+function printButtonsHTML(){
+  return '<div class="more-actions"><button type="button" class="big-btn jelly-btn btn-green" data-more-print-now>🖨️ '+T("打印预览","Print preview","列印預覽")+'</button>'
+    +'<button type="button" class="big-btn jelly-btn btn-blue" data-more-download>⬇️ '+T("下载可打印 HTML","Download printable HTML","下載可列印 HTML")+"</button></div>";
+}
+
+/* ---------- 溫和 pop-up 系統＋鈴鐺通知中心 ---------- */
+var noticeSnoozed={},pendingVersion=null,noticeCenterOpen=false;
+function quietMode(){
+  var s=profile().settings;
+  return !!(s.focusMode||s.reduceMotion||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches));
+}
+function currentNotices(){
+  var p=profile(),m=ensureMore(p),list=[],t=todayStr();
+  if(pendingVersion)list.push({id:"version",icon:"🆕",title:T("有新版本，一点更新","A new version is ready — tap to update","有新版本，一撳更新")+" (v"+pendingVersion+")",
+    action:T("立即更新","Update now","立即更新"),run:function(){try{location.reload()}catch(e){}},
+    skipLabel:T("跳过此版本","Skip this version","跳過此版本"),
+    skip:function(){var pr=morePrefs();pr.skippedVersion=pendingVersion;saveMorePrefs(pr);pendingVersion=null;refreshBell()}});
+  var due=dueNumbers();
+  if(due.length)list.push({id:"review",icon:"📅",title:T("有 ","","有 ")+due.length+T(" 个数字到期复习"," numbers due for review"," 個數字到期重溫"),
+    action:T("开始复习","Start review","開始重溫"),
+    run:function(){var d=dueNumbers();if(d.length&&typeof startGame==="function")startGame(profile().currentLevel||1,{queue:d.slice(0,5),kind:"review",tired:isTiredToday()});else showScreen("homeScreen")}});
+  if(!m.dailyNum.collected[t])list.push({id:"dailyNum",icon:"🌞",title:T("今日的「每日一数」等紧你","Today's Number of the Day is waiting","今日嘅「每日一數」等緊你"),
+    action:T("去看看","Have a look","去睇睇"),run:function(){openMorePanel("daily")}});
+  var act=(p.activity&&p.activity[t])||{total:0};
+  if(act.total>=10)list.push({id:"rest",icon:"☁️",title:T("练了好一阵，休息一下饮啖水","You have practised a while — rest and drink some water","練咗好一陣，休息吓飲啖水"),
+    action:T("深呼吸休息","Breathe and rest","深呼吸休息"),run:function(){var b=$("openBreathBtn");if(b)b.click()}});
+  return list;
+}
+function refreshBell(){
+  var badge=$("bellBadge");if(!badge)return;
+  var n=currentNotices().length;
+  badge.textContent=n;badge.style.display=n?"flex":"none";
+  var bell=$("noticeBellBtn");
+  if(bell)bell.setAttribute("aria-label",T("通知中心","Notice centre","通知中心")+" ("+n+")");
+}
+function dismissNoticeBar(){var h=$("noticeHost");if(h)h.innerHTML="";noticeCenterOpen=false}
+function showNextNotice(){
+  var host=$("noticeHost");if(!host||host.innerHTML)return;
+  if(document.body.dataset.screen==="gameScreen")return;
+  if(morePrefs().mutedDate===todayStr())return;
+  if(quietMode())return;
+  var next=currentNotices().filter(function(n){return !noticeSnoozed[n.id]})[0];
+  if(!next)return;
+  host.innerHTML='<div class="notice-bar" role="status"><div class="notice-title">'+next.icon+" "+esc(next.title)+'</div><div class="notice-actions">'
+    +'<button type="button" class="big-btn jelly-btn btn-green" data-notice-act>'+esc(next.action)+"</button>"
+    +(next.skipLabel?'<button type="button" class="chip-btn" data-notice-skip>'+esc(next.skipLabel)+"</button>":"")
+    +'<button type="button" class="chip-btn" data-notice-later>'+T("稍后","Later","稍後")+"</button>"
+    +'<button type="button" class="chip-btn" data-notice-mute>'+T("今日不再弹","No more today","今日不再彈")+"</button>"
+    +"</div></div>";
+  host.querySelector("[data-notice-act]").addEventListener("click",function(){noticeSnoozed[next.id]=true;dismissNoticeBar();next.run();refreshBell()});
+  var sk=host.querySelector("[data-notice-skip]");
+  if(sk)sk.addEventListener("click",function(){dismissNoticeBar();if(next.skip)next.skip();refreshBell()});
+  host.querySelector("[data-notice-later]").addEventListener("click",function(){noticeSnoozed[next.id]=true;dismissNoticeBar()});
+  host.querySelector("[data-notice-mute]").addEventListener("click",function(){
+    var pr=morePrefs();pr.mutedDate=todayStr();saveMorePrefs(pr);dismissNoticeBar();
+    toast(T("好，今日不再弹提示；铃铛入面随时睇返。","Okay, no more pop-ups today. The bell keeps them for later.","好，今日不再彈提示；鈴鐺入面隨時睇返。"));
+  });
+}
+function toggleNoticeCenter(){
+  var host=$("noticeHost");if(!host)return;
+  if(noticeCenterOpen){dismissNoticeBar();return}
+  var list=currentNotices();
+  noticeCenterOpen=true;
+  host.innerHTML='<div class="notice-center" role="dialog" aria-label="'+esc(T("通知中心","Notice centre","通知中心"))+'">'
+    +'<div style="font-size:23px;font-weight:900">🔔 '+T("通知中心","Notice centre","通知中心")+"</div>"
+    +(list.length?list.map(function(n,i){
+        return '<div class="notice-item"><span style="flex:1;min-width:180px">'+n.icon+" "+esc(n.title)+'</span>'
+          +'<button type="button" class="big-btn jelly-btn btn-green" data-center-act="'+i+'">'+esc(n.action)+"</button>"
+          +(n.skipLabel?'<button type="button" class="chip-btn" data-center-skip="'+i+'">'+esc(n.skipLabel)+"</button>":"")+"</div>";
+      }).join("")
+      :'<p class="more-note">'+T("暂时没有通知，慢慢玩啦。","No notices right now. Enjoy playing.","暫時冇通知，慢慢玩啦。")+"</p>")
+    +'<div class="more-actions"><button type="button" class="chip-btn" data-center-close>'+T("关闭","Close","關閉")+"</button>"
+    +'<button type="button" class="chip-btn" data-center-mute>'+T("今日不再弹","No more pop-ups today","今日不再彈")+"</button></div></div>";
+  list.forEach(function(n,i){
+    var b=host.querySelector('[data-center-act="'+i+'"]');
+    if(b)b.addEventListener("click",function(){noticeSnoozed[n.id]=true;dismissNoticeBar();n.run();refreshBell()});
+    var s=host.querySelector('[data-center-skip="'+i+'"]');
+    if(s)s.addEventListener("click",function(){if(n.skip)n.skip();dismissNoticeBar();refreshBell()});
+  });
+  host.querySelector("[data-center-close]").addEventListener("click",dismissNoticeBar);
+  host.querySelector("[data-center-mute]").addEventListener("click",function(){
+    var pr=morePrefs();pr.mutedDate=todayStr();saveMorePrefs(pr);dismissNoticeBar();refreshBell();
+  });
+}
+
+/* ---------- 新版本溫和檢查（只限 GitHub Pages 同源 version.json） ---------- */
+function compareVersion(a,b){
+  var pa=String(a).split(".").map(function(x){return parseInt(x,10)||0});
+  var pb=String(b).split(".").map(function(x){return parseInt(x,10)||0});
+  for(var i=0;i<Math.max(pa.length,pb.length);i++){if((pa[i]||0)!==(pb[i]||0))return (pa[i]||0)-(pb[i]||0)}
+  return 0;
+}
+function checkForUpdate(){
+  try{
+    if(location.protocol!=="https:"&&location.protocol!=="http:")return;
+    if(!/\.github\.io$/i.test(location.hostname))return;
+    if(typeof fetch!=="function")return;
+    fetch("version.json",{cache:"no-store"}).then(function(r){
+      if(!r.ok)throw new Error("no version file");
+      return r.json();
+    }).then(function(data){
+      var v=data&&String(data.version||"");
+      if(v&&compareVersion(v,APP_VERSION)>0&&morePrefs().skippedVersion!==v){
+        pendingVersion=v;refreshBell();showNextNotice();
+      }
+    }).catch(function(){});
+  }catch(e){}
+}
+
+/* ---------- 每日一數 ---------- */
+var dailyState={offset:0,answered:false};
+function dailyNumberFor(dateStr,level){
+  var ranges={1:[1,10],2:[11,20],3:[21,50],4:[51,100]};
+  var r=ranges[level]||ranges[1],h=0,seed=dateStr+"-L"+level;
+  for(var i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;
+  return r[0]+(h%(r[1]-r[0]+1));
+}
+function renderDailyPanel(host){
+  var p=profile(),m=ensureMore(p);
+  var dateStr=addDaysStr(todayStr(),-dailyState.offset);
+  var n=dailyNumberFor(dateStr,p.currentLevel||1);
+  var done=!!m.dailyNum.collected[dateStr];
+  dailyState.answered=done;
+  var labels=[T("今日","Today","今日"),T("昨日（补玩）","Yesterday (catch up)","尋日（補玩）"),T("前日（补玩）","Day before (catch up)","前日（補玩）")];
+  var opts=shuffle([n].concat([n+1<=100?n+1:n-1,n-1>=1?n-1:n+2].filter(function(x,i,a){return x!==n&&a.indexOf(x)===i})));
+  host.innerHTML='<section class="card more-panel"><h3>🌞 '+T("每日一数","Number of the Day","每日一數")+"</h3>"
+    +'<p class="more-note">'+T("每日一个数字卡，错过可以补玩，不限时。完成小任务收集一次，奖励每日只领一次。","One number card a day. Missed a day? Catch up any time, no timer. Finish the mini-task to collect it; the reward is once per day.","每日一個數字卡，錯過可以補玩，唔限時。完成小任務收集一次，獎勵每日只領一次。")+"</p>"
+    +'<div class="chip-row" role="group">'+labels.map(function(l,i){
+        return '<button type="button" class="chip-btn" data-daily-offset="'+i+'" aria-pressed="'+(dailyState.offset===i)+'">'+l+(m.dailyNum.collected[addDaysStr(todayStr(),-i)]?" ✅":"")+"</button>";
+      }).join("")+"</div>"
+    +'<div class="daily-num-big" aria-label="'+n+'">'+n+"</div>"
+    +'<div class="daily-num-words">'+esc(numToZh(n,true))+" · "+esc(numToZh(n,false))+" · "+esc(numToEn(n))+"<br>"
+    +T("生活例子：","In daily life: ","生活例子：")+esc(lifeExample(n))+"</div>"
+    +speechRowHTML(n)+placeBlocksHTML(n)
+    +(done
+      ?'<p class="more-feedback">✅ '+T("这张数字卡已经收集好啦！奖励每日只领一次，不会重复派。","This number card is collected! The reward is once per day and never paid twice.","呢張數字卡已經收集好啦！獎勵每日只領一次，唔會重複派。")+"</p>"
+      :'<p class="more-feedback" id="dailyFeedback">'+T("小任务：这个数字用 English 点读？","Mini-task: how do you say this number in English?","小任務：呢個數字用 English 點讀呀？")+"</p>"
+        +'<div class="opt-row">'+opts.map(function(o){
+            return '<button type="button" class="more-opt" data-daily-opt="'+o+'">'+esc(numToEn(o))+"</button>";
+          }).join("")+"</div>")
+    +"</section>";
+  host.querySelectorAll("[data-daily-offset]").forEach(function(b){
+    b.addEventListener("click",function(){dailyState.offset=parseInt(b.dataset.dailyOffset,10);renderDailyPanel(host)});
+  });
+  host.querySelectorAll("[data-daily-opt]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(dailyState.answered)return;
+      var pick=parseInt(b.dataset.dailyOpt,10);
+      if(pick!==n){
+        b.classList.add("gentle");
+        $("dailyFeedback").textContent=T("差少少，听一听三语再试，不扣星。","Nearly there — listen in three languages and try again. No stars lost.","差少少，聽一聽三語再試，唔扣星。");
+        return;
+      }
+      dailyState.answered=true;
+      b.classList.add("correct");
+      var mm=ensureMore(profile());
+      mm.dailyNum.collected[dateStr]=n;
+      var firstClaim=!mm.dailyNum.claimed[dateStr];
+      if(firstClaim)mm.dailyNum.claimed[dateStr]=true;
+      saveStore();
+      if(firstClaim){addStars(2);awardCoins(3,"dailyNum-"+dateStr,T("每日一数","Number of the Day","每日一數"))}
+      if(typeof collectCard==="function")collectCard(n,"dailyNum");
+      sfxCorrect();confetti();refreshBell();
+      setTimeout(function(){renderDailyPanel(host)},900);
+    });
+  });
+}
+
+/* ---------- 百數表探索 ---------- */
+var hundredState={selected:24,oddEven:true};
+function renderHundredPanel(host){
+  var sel=hundredState.selected,cells="";
+  for(var n=1;n<=100;n++){
+    var cls="hundred-cell"+(hundredState.oddEven?(n%2?" odd":" even"):"")
+      +(n===sel?" sel":"")+(n===sel+1?" plus1":"")+(n===sel+10?" plus10":"");
+    cells+='<button type="button" class="'+cls+'" data-hundred="'+n+'" aria-label="'+n+" "+(n%2?T("单数","odd","單數"):T("双数","even","雙數"))+'">'+n
+      +"<small>"+(n%2?"● "+T("单","odd","單"):"▲ "+T("双","even","雙"))+"</small></button>";
+  }
+  host.innerHTML='<section class="card more-panel"><h3>💯 '+T("百数表探索","Hundred-chart explorer","百數表探索")+"</h3>"
+    +'<p class="more-note">'+T("点一个数字听三语，看看 +1 同 +10 的规律。单数是 ● 圆点，双数是 ▲ 三角，不只靠颜色分。","Tap a number to hear it in three languages and see the +1 and +10 patterns. Odd numbers have a ● dot, even numbers a ▲ triangle — not colour alone.","撳一個數字聽三語，睇吓 +1 同 +10 嘅規律。單數係 ● 圓點，雙數係 ▲ 三角，唔只靠顏色分。")+"</p>"
+    +'<div class="chip-row"><button type="button" class="chip-btn" data-hundred-oddeven aria-pressed="'+hundredState.oddEven+'">●▲ '+T("单双分色","Odd/even colours","單雙分色")+"</button>"
+    +'<button type="button" class="chip-btn" data-hundred-poster>🖨️ '+T("打印百数表海报","Print hundred-chart poster","列印百數表海報")+"</button></div>"
+    +'<div class="hundred-grid" role="group" aria-label="1-100">'+cells+"</div>"
+    +'<div class="hundred-detail"><span style="font-size:40px;font-weight:900;color:var(--purple-d)">'+sel+"</span>　"
+    +esc(numToZh(sel,true))+" · "+esc(numToZh(sel,false))+" · "+esc(numToEn(sel))+"　"
+    +(sel%2?"● "+T("单数","odd number","單數"):"▲ "+T("双数","even number","雙數"))+"<br>"
+    +(sel<100?T("向右 +1 是 ","Right +1 is ","向右 +1 係 ")+"<b>"+(sel+1)+"</b>（"+esc(numToZh(sel+1,true))+"）":"")
+    +(sel<=90?"　"+T("向下 +10 是 ","Down +10 is ","向下 +10 係 ")+"<b>"+(sel+10)+"</b>（"+esc(numToZh(sel+10,true))+"）":"")
+    +"<br>"+T("生活例子：","In daily life: ","生活例子：")+esc(lifeExample(sel))+"</div>"
+    +speechRowHTML(sel)+placeBlocksHTML(sel)
+    +"</section>";
+  host.querySelectorAll("[data-hundred]").forEach(function(b){
+    b.addEventListener("click",function(){
+      hundredState.selected=parseInt(b.dataset.hundred,10);
+      renderHundredPanel(host);
+      speakNumber(hundredState.selected,"cantonese",null,false);
+    });
+  });
+  host.querySelector("[data-hundred-oddeven]").addEventListener("click",function(){
+    hundredState.oddEven=!hundredState.oddEven;renderHundredPanel(host);
+  });
+  host.querySelector("[data-hundred-poster]").addEventListener("click",function(){
+    var grid="";
+    for(var i=1;i<=100;i++)grid+='<div style="border:2px solid #6847c4;border-radius:10px;text-align:center;font-size:22px;font-weight:900;padding:8px 0;background:'+(i%2?"#ffe9f3":"#e3f2fb")+'">'+i+"<br><small>"+(i%2?"● 單":"▲ 雙")+"</small></div>";
+    printMore(T("百数表海报","Hundred-chart poster","百數表海報"),
+      '<h2 style="text-align:center">💯 '+T("百数表海报 1–100","Hundred-chart poster 1–100","百數表海報 1–100")+"</h2>"
+      +'<p style="text-align:center;font-weight:800">● '+T("单数","odd","單數")+"　▲ "+T("双数","even","雙數")+"　"+T("向右 +1，向下 +10","Right +1, down +10","向右 +1，向下 +10")+"</p>"
+      +'<div class="print-hundred" style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px">'+grid+"</div>"
+      +'<p style="text-align:center;font-weight:800">🦁 '+T("奇幻数字探险乐园","Number Adventure Park","奇幻數字探險樂園")+" · "+todayStr()+"</p>");
+  });
+}
+
+/* ---------- 估數小遊戲 ---------- */
+var estimateState={count:0,guess:15,revealed:false};
+function newEstimate(){
+  estimateState.count=randInt(8,30);
+  estimateState.guess=15;estimateState.revealed=false;
+}
+function renderEstimatePanel(host){
+  if(!estimateState.count)newEstimate();
+  var candies="";
+  for(var i=0;i<estimateState.count;i++)candies+='<span class="candy" data-candy="'+i+'">🍬</span>';
+  host.innerHTML='<section class="card more-panel"><h3>🫙 '+T("估一估：罐入面有几多粒？","Guess: how many candies in the jar?","估一估：罐入面有幾多粒？")+"</h3>"
+    +'<p class="more-note">'+T("先估一估，再逐粒数验证。估得近唔近都好叻，不扣星、不排名。","Guess first, then count one by one to check. Close or far, you did well — no stars lost, no ranking.","先估一估，再逐粒數驗證。估得近唔近都好叻，唔扣星、唔排名。")+"</p>"
+    +'<div class="jar-box" aria-label="'+esc(T("糖果罐","Candy jar","糖果罐"))+'">'+candies+"</div>"
+    +'<div class="stepper"><button type="button" data-est-step="-1" aria-label="-1">−</button>'
+    +'<div class="step-val" id="estGuessVal">'+estimateState.guess+"</div>"
+    +'<button type="button" data-est-step="1" aria-label="+1">＋</button></div>'
+    +'<p class="more-feedback" id="estFeedback" aria-live="polite">'+T("我估有 ","I guess there are ","我估有 ")+estimateState.guess+T(" 粒"," candies"," 粒")+"</p>"
+    +'<div class="more-actions"><button type="button" class="big-btn jelly-btn btn-green" data-est-check>🔍 '+T("逐粒数验证","Count to check","逐粒數驗證")+"</button>"
+    +'<button type="button" class="big-btn jelly-btn btn-blue" data-est-new>🔄 '+T("换一罐","New jar","換一罐")+"</button></div>"
+    +"</section>";
+  host.querySelectorAll("[data-est-step]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(estimateState.revealed)return;
+      estimateState.guess=Math.min(40,Math.max(1,estimateState.guess+parseInt(b.dataset.estStep,10)));
+      $("estGuessVal").textContent=estimateState.guess;
+      $("estFeedback").textContent=T("我估有 ","I guess there are ","我估有 ")+estimateState.guess+T(" 粒"," candies"," 粒");
+      sfxClick();
+    });
+  });
+  host.querySelector("[data-est-new]").addEventListener("click",function(){newEstimate();renderEstimatePanel(host)});
+  host.querySelector("[data-est-check]").addEventListener("click",function(){
+    if(estimateState.revealed)return;
+    estimateState.revealed=true;
+    var items=host.querySelectorAll("[data-candy]"),total=estimateState.count,diff=Math.abs(estimateState.guess-total);
+    var reduce=profile().settings.reduceMotion||profile().settings.focusMode;
+    var finish=function(){
+      var msg=diff===0
+        ?T("估中晒！罐入面真系有 ","Spot on! There are exactly ","估中晒！罐入面真係有 ")+total+T(" 粒，好叻呀！"," candies. Brilliant!"," 粒，好叻呀！")
+        :T("罐入面有 ","There are ","罐入面有 ")+total+T(" 粒，你估 "," candies. You guessed "," 粒，你估 ")+estimateState.guess+T(" 粒，相差 "," — a difference of "," 粒，相差 ")+diff+T(" 粒。估数系慢慢练嘅，唔扣星！",". Estimating gets better with practice — no stars lost!"," 粒。估數係慢慢練嘅，唔扣星！");
+      $("estFeedback").textContent=msg;
+      speakNumber(total,"cantonese",null,false);
+      var m=ensureMore(profile());m.plays.estimate=(m.plays.estimate||0)+1;saveStore();
+      if(m.plays.estimate<=3)awardCoins(1,"estimate-"+todayStr()+"-"+m.plays.estimate,T("估数小游戏","Estimation game","估數小遊戲"));
+      sfxCorrect();
+    };
+    if(reduce){items.forEach(function(el){el.classList.add("counted")});finish();return}
+    items.forEach(function(el,i){
+      setTimeout(function(){
+        el.classList.add("counted");
+        $("estFeedback").textContent=T("数紧：","Counting: ","數緊：")+(i+1);
+        sfxPop(i%6);
+        if(i===items.length-1)setTimeout(finish,350);
+      },i*260);
+    });
+  });
+}
+
+/* ---------- 比較大小天平 ---------- */
+var balanceState={a:0,b:0,answered:false};
+function newBalance(){
+  var lv=profile().currentLevel||1;
+  var ranges={1:[1,10],2:[11,20],3:[21,50],4:[51,100]},r=ranges[lv];
+  balanceState.a=randInt(r[0],r[1]);
+  balanceState.b=Math.random()<0.18?balanceState.a:randInt(r[0],r[1]);
+  balanceState.answered=false;
+}
+function panBlocks(n){
+  var tens=Math.floor(n/10),ones=n%10,html="";
+  if(tens)html+='<div class="place-label">🔟 × '+tens+"</div>";
+  if(ones)html+='<div class="place-label">1️⃣ × '+ones+"</div>";
+  if(!tens&&!ones)html+='<div class="place-label">0</div>';
+  return html;
+}
+function renderBalancePanel(host){
+  if(!balanceState.a)newBalance();
+  var a=balanceState.a,b=balanceState.b;
+  host.innerHTML='<section class="card more-panel"><h3>⚖️ '+T("比较大小天平","Which side is bigger?","比較大小天平")+"</h3>"
+    +'<p class="more-note">'+T("边边大啲？先睇十位积木，再睇个位。答错唔扣星，慢慢谂。","Which side is bigger? Look at the tens blocks first, then the ones. No stars lost for a wrong try.","邊邊大啲？先睇十位積木，再睇個位。答錯唔扣星，慢慢諗。")+"</p>"
+    +'<div class="balance-wrap">'
+    +'<div class="balance-pan" id="panLeft"><div class="pan-num">'+a+"</div>"+panBlocks(a)+"</div>"
+    +'<div class="balance-beam">⚖️</div>'
+    +'<div class="balance-pan" id="panRight"><div class="pan-num">'+b+"</div>"+panBlocks(b)+"</div></div>"
+    +'<div class="opt-row">'
+    +'<button type="button" class="more-opt" data-balance="left">⬅️ '+a+" "+T("大啲","is bigger","大啲")+"</button>"
+    +'<button type="button" class="more-opt" data-balance="same">🟰 '+T("一样大","Same","一樣大")+"</button>"
+    +'<button type="button" class="more-opt" data-balance="right">'+b+" "+T("大啲","is bigger","大啲")+" ➡️</button></div>"
+    +'<p class="more-feedback" id="balanceFeedback" aria-live="polite"></p>'
+    +'<div class="more-actions"><button type="button" class="big-btn jelly-btn btn-blue" data-balance-new>🔄 '+T("下一题","Next pair","下一題")+"</button></div>"
+    +speechRowHTML(a)
+    +"</section>";
+  host.querySelector("[data-balance-new]").addEventListener("click",function(){newBalance();renderBalancePanel(host)});
+  host.querySelectorAll("[data-balance]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(balanceState.answered)return;
+      var truth=a>b?"left":(b>a?"right":"same");
+      if(btn.dataset.balance!==truth){
+        btn.classList.add("gentle");
+        $("balanceFeedback").textContent=T("差少少：先数十位积木，十位多嘅通常大啲，再试吓。","Nearly: count the tens blocks first — more tens usually means bigger. Try again.","差少少：先數十位積木，十位多嘅通常大啲，再試吓。");
+        return;
+      }
+      balanceState.answered=true;
+      btn.classList.add("correct");
+      var tilt=truth==="left"?14:(truth==="right"?-14:0);
+      $("panLeft").style.transform="translateY("+tilt+"px)";
+      $("panRight").style.transform="translateY("+(-tilt)+"px)";
+      $("balanceFeedback").textContent="🎉 "+(truth==="same"
+        ?a+T(" 同 "," and "," 同 ")+b+T(" 一样大，天平平平哋！"," are the same — the balance is level!"," 一樣大，天平平平哋！")
+        :Math.max(a,b)+T(" 大过 "," is bigger than "," 大過 ")+Math.min(a,b)+T("，天平沉落大嗰边啦！"," — that side sinks down!","，天平沉落大嗰邊啦！"));
+      var m=ensureMore(profile());m.plays.balance=(m.plays.balance||0)+1;saveStore();
+      if(m.plays.balance<=3)awardCoins(1,"balance-"+todayStr()+"-"+m.plays.balance,T("比较大小天平","Balance game","比較大小天平"));
+      sfxCorrect();
+    });
+  });
+}
+
+/* ---------- 數字口訣卡 ---------- */
+var CHANTS={
+  1:"一支铅笔画太阳",2:"两只小鸭水中央",3:"三只小猫排成行",4:"四季花开好芬芳",5:"五只手指数一数",
+  6:"六粒糖果甜入心",7:"七色彩虹挂天边",8:"八只蝴蝶花间飞",9:"九粒星星眨眼睛",10:"十只小鸟唱歌忙",
+  11:"十一只小船去远航",12:"十二个月一年长",13:"十三粒珠串手链",14:"十四楼上望海港",15:"十五分钟休息吓",
+  16:"十六只蜜蜂采蜜忙",17:"十七粒种子发芽啦",18:"十八只蚂蚁搬食物",19:"十九只小鱼游游游",20:"二十只小羊草原跑",
+  30:"卅分钟系半个钟",40:"卌蚊买本故事书",50:"五十蚊一张纸币",60:"六十分钟一个钟",70:"七十岁婆婆笑呵呵",
+  80:"八十只气球飞上天",90:"九十粒米饭香喷喷",100:"一百蚊好大一张"
+};
+var CHANT_HANT={1:"一支鉛筆畫太陽",2:"兩隻小鴨水中央",3:"三隻小貓排成行",4:"四季花開好芬芳",5:"五隻手指數一數",
+  6:"六粒糖果甜入心",7:"七色彩虹掛天邊",8:"八隻蝴蝶花間飛",9:"九粒星星眨眼睛",10:"十隻小鳥唱歌忙",
+  11:"十一隻小船去遠航",12:"十二個月一年長",13:"十三粒珠串手鏈",14:"十四樓上望海港",15:"十五分鐘休息吓",
+  16:"十六隻蜜蜂採蜜忙",17:"十七粒種子發芽啦",18:"十八隻螞蟻搬食物",19:"十九隻小魚游游游",20:"二十隻小羊草原跑",
+  30:"卅分鐘係半個鐘",40:"卌蚊買本故事書",50:"五十蚊一張紙幣",60:"六十分鐘一個鐘",70:"七十歲婆婆笑呵呵",
+  80:"八十隻氣球飛上天",90:"九十粒米飯香噴噴",100:"一百蚊好大一張"};
+function chantLine(n){return uiPrefs.lang==="zh-Hans"?CHANTS[n]:CHANT_HANT[n]}
+var chantState={selected:1};
+function renderChantPanel(host){
+  var nums=Object.keys(CHANTS).map(Number).sort(function(x,y){return x-y});
+  var sel=chantState.selected;
+  host.innerHTML='<section class="card more-panel"><h3>🎵 '+T("数字口诀卡","Number rhyme cards","數字口訣卡")+"</h3>"
+    +'<p class="more-note">'+T("点一张卡听广东话口诀，再用下面三语掣听普通话同 English；可以打印贴墙慢慢读。","Tap a card to hear the Cantonese rhyme, then use the three-language buttons below for Mandarin and English. Print them for the wall.","撳一張卡聽廣東話口訣，再用下面三語掣聽普通話同 English；可以列印貼牆慢慢讀。")+"</p>"
+    +'<div class="hundred-detail"><span style="font-size:44px;font-weight:900;color:var(--purple-d)">'+sel+"</span>　"
+    +'<span style="font-size:24px;font-weight:900">'+esc(chantLine(sel))+"</span><br>"
+    +esc(numToZh(sel,true))+" · "+esc(numToZh(sel,false))+" · "+esc(numToEn(sel))+"</div>"
+    +'<div class="more-actions"><button type="button" class="big-btn jelly-btn btn-pink" data-chant-rhyme>🎵 '+T("广东话口诀","Cantonese rhyme","廣東話口訣")+"</button></div>"
+    +speechRowHTML(sel)
+    +'<div class="chip-row"><button type="button" class="chip-btn" data-chant-print>🖨️ '+T("打印口诀卡","Print rhyme cards","列印口訣卡")+"</button></div>"
+    +'<div class="chant-grid">'+nums.map(function(n){
+        return '<button type="button" class="chant-card" data-chant="'+n+'"><span class="chant-num">'+n+"</span>"
+          +'<span class="chant-line" style="display:block">'+esc(chantLine(n))+"</span>"
+          +'<span class="chant-en" style="display:block">'+esc(numToZh(n,true))+" · "+esc(numToZh(n,false))+" · "+esc(numToEn(n))+" 🔊</span></button>";
+      }).join("")+"</div></section>";
+  host.querySelectorAll("[data-chant]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var n=parseInt(b.dataset.chant,10);
+      chantState.selected=n;
+      renderChantPanel(host);
+      speak(CHANT_HANT[n],"zh-HK",null,false);
+    });
+  });
+  var rhymeBtn=host.querySelector("[data-chant-rhyme]");
+  if(rhymeBtn)rhymeBtn.addEventListener("click",function(){
+    speak(CHANT_HANT[chantState.selected],"zh-HK",rhymeBtn,false);
+  });
+  host.querySelector("[data-chant-print]").addEventListener("click",function(){
+    var cards=nums.map(function(n){
+      return '<div class="print-chant" style="border:2.5px solid #6847c4;border-radius:18px;padding:14px"><div style="font-size:44px;font-weight:900;color:#6847c4">'+n+"</div>"
+        +'<div style="font-size:22px;font-weight:900">'+esc(CHANT_HANT[n])+"</div>"
+        +"<div>"+esc(numToZh(n,true))+" · "+esc(numToZh(n,false))+" · "+esc(numToEn(n))+"</div></div>";
+    }).join("");
+    printMore(T("数字口诀卡","Number rhyme cards","數字口訣卡"),
+      '<h2 style="text-align:center">🎵 '+T("数字口诀卡","Number rhyme cards","數字口訣卡")+"</h2>"
+      +'<div class="print-chants" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">'+cards+"</div>"
+      +'<p style="text-align:center;font-weight:800">🦁 '+T("奇幻数字探险乐园","Number Adventure Park","奇幻數字探險樂園")+" · "+todayStr()+"</p>");
+  });
+}
+
+/* ---------- 親子雙人友誼模式 ---------- */
+var duoState=null;
+function newDuo(){
+  var lv=profile().currentLevel||1;
+  var ranges={1:[1,10],2:[11,20],3:[21,50],4:[51,100]},r=ranges[lv];
+  var qs=[],seen={};
+  while(qs.length<6){
+    var n=randInt(r[0],r[1]);
+    if(seen[n]&&r[1]-r[0]>=6)continue;
+    seen[n]=1;qs.push(n);
+  }
+  duoState={questions:qs,index:0,done:false};
+}
+function renderDuoPanel(host){
+  if(!duoState)newDuo();
+  var p=profile(),m=ensureMore(p);
+  var names=[p.avatar+" "+p.name,"👨‍👩‍👧 "+T("家人／朋友","Family / friend","家人／朋友")];
+  if(duoState.done){
+    host.innerHTML='<section class="card more-panel"><h3>💛 '+T("亲子双人友谊模式","Two-player friendship mode","親子雙人友誼模式")+"</h3>"
+      +'<div class="duo-hearts">💛💛💛💛💛💛</div>'
+      +'<p class="more-feedback" style="text-align:center">'+T("一齐完成晒 6 题啦！共同储咗魔法币入小镇，唔计分、唔排名、唔分胜负，陪伴最重要。","You finished all 6 together! Magic coins go into your shared town — no scores, no ranking, no winners or losers. Being together matters most.","一齊完成晒 6 題啦！共同儲咗魔法幣入小鎮，唔計分、唔排名、唔分勝負，陪伴最重要。")+"</p>"
+      +'<p class="more-note" style="text-align:center">'+T("一齐玩过 ","Rounds played together: ","一齊玩過 ")+m.duo.rounds+T(" 次"," "," 次")+"</p>"
+      +'<div class="more-actions" style="justify-content:center"><button type="button" class="big-btn jelly-btn btn-green" data-duo-again>🔄 '+T("再玩一次","Play again","再玩一次")+"</button></div></section>";
+    host.querySelector("[data-duo-again]").addEventListener("click",function(){newDuo();renderDuoPanel(host)});
+    return;
+  }
+  var n=duoState.questions[duoState.index];
+  var turn=duoState.index%2;
+  var hearts="";for(var i=0;i<6;i++)hearts+=i<duoState.index?"💛":"🤍";
+  var opts=shuffle([n].concat([n+1<=100?n+1:n-1,n-1>=1?n-1:n+2].filter(function(x,j,a){return x!==n&&a.indexOf(x)===j})));
+  host.innerHTML='<section class="card more-panel"><h3>💛 '+T("亲子双人友谊模式","Two-player friendship mode","親子雙人友誼模式")+"</h3>"
+    +'<p class="more-note">'+T("轮流答，一齐储魔法币。唔计分、唔排名、唔分胜负；答错可以慢慢再试。","Take turns and save magic coins together. No scores, no ranking, no winners or losers; wrong tries can simply try again.","輪流答，一齊儲魔法幣。唔計分、唔排名、唔分勝負；答錯可以慢慢再試。")+"</p>"
+    +'<div class="duo-hearts" aria-label="'+duoState.index+'/6">'+hearts+"</div>"
+    +'<div class="duo-turn">'+T("轮到 ","Turn: ","輪到 ")+esc(names[turn])+"</div>"
+    +'<div class="daily-num-big">'+n+"</div>"
+    +'<p class="more-feedback" id="duoFeedback" style="text-align:center">'+T("这个数字用 English 点读？","How do you say this number in English?","呢個數字用 English 點讀呀？")+"</p>"
+    +'<div class="opt-row">'+opts.map(function(o){
+        return '<button type="button" class="more-opt" data-duo-opt="'+o+'">'+esc(numToEn(o))+"</button>";
+      }).join("")+"</div>"
+    +speechRowHTML(n)+"</section>";
+  host.querySelectorAll("[data-duo-opt]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var pick=parseInt(b.dataset.duoOpt,10);
+      if(pick!==n){
+        b.classList.add("gentle");
+        $("duoFeedback").textContent=T("差少少，两个人一齐听三语再试，唔扣分。","Nearly — listen together in three languages and try again. No points lost.","差少少，兩個人一齊聽三語再試，唔扣分。");
+        return;
+      }
+      b.classList.add("correct");sfxCorrect();
+      duoState.index++;
+      if(duoState.index>=6){
+        duoState.done=true;
+        var mm=ensureMore(profile());mm.duo.rounds++;saveStore();
+        awardCoins(4,"duo-"+todayStr()+"-"+mm.duo.rounds,T("双人友谊模式","Friendship mode","雙人友誼模式"));
+        confetti();
+      }
+      setTimeout(function(){renderDuoPanel(host)},800);
+    });
+  });
+}
+
+/* ---------- 成就證書（里程碑，只升不跌） ---------- */
+function milestoneList(p){
+  var m=ensureMore(p);
+  var cards=Object.keys(p.cards||{}).length;
+  var stations=Object.keys(p.mapStations||{}).length;
+  var badges=(p.badgesSeen||[]).length;
+  var dailyCount=Object.keys(m.dailyNum.collected).length;
+  return [
+    {id:"stars50",icon:"⭐",goal:50,value:p.achievementStars||0,label:T("储满 50 粒成就星","Earn 50 achievement stars","儲滿 50 粒成就星")},
+    {id:"stars100",icon:"🌟",goal:100,value:p.achievementStars||0,label:T("储满 100 粒成就星","Earn 100 achievement stars","儲滿 100 粒成就星")},
+    {id:"cards10",icon:"🃏",goal:10,value:cards,label:T("收集 10 张数字卡","Collect 10 number cards","收集 10 張數字卡")},
+    {id:"cards25",icon:"🎴",goal:25,value:cards,label:T("收集 25 张数字卡","Collect 25 number cards","收集 25 張數字卡")},
+    {id:"cards50",icon:"🏅",goal:50,value:cards,label:T("收集 50 张数字卡","Collect 50 number cards","收集 50 張數字卡")},
+    {id:"cards100",icon:"👑",goal:100,value:cards,label:T("集齐 100 张数字卡","Collect all 100 number cards","集齊 100 張數字卡")},
+    {id:"rounds5",icon:"🎡",goal:5,value:p.rounds||0,label:T("完成 5 个探险回合","Finish 5 adventure rounds","完成 5 個探險回合")},
+    {id:"rounds20",icon:"🚀",goal:20,value:p.rounds||0,label:T("完成 20 个探险回合","Finish 20 adventure rounds","完成 20 個探險回合")},
+    {id:"badges4",icon:"🏆",goal:4,value:badges,label:T("解锁 4 款探险家徽章","Unlock 4 explorer badges","解鎖 4 款探險家徽章")},
+    {id:"stations5",icon:"🗺️",goal:5,value:stations,label:T("点亮 5 个地图站","Light up 5 map stations","點亮 5 個地圖站")},
+    {id:"daily3",icon:"🌞",goal:3,value:dailyCount,label:T("收集 3 张每日一数卡","Collect 3 Number-of-the-Day cards","收集 3 張每日一數卡")},
+    {id:"duo1",icon:"💛",goal:1,value:m.duo.rounds,label:T("完成 1 次双人友谊模式","Finish 1 friendship-mode round","完成 1 次雙人友誼模式")}
+  ];
+}
+var certState={selected:"",name:""};
+function renderCertCard(){
+  var host=$("certCardBody");if(!host)return;
+  var p=profile(),m=ensureMore(p),list=milestoneList(p),changed=false;
+  list.forEach(function(ms){
+    if(ms.value>=ms.goal&&!m.certs[ms.id]){m.certs[ms.id]=todayStr();changed=true}
+  });
+  if(changed)saveStore();
+  var unlocked=list.filter(function(ms){return m.certs[ms.id]});
+  if(!certState.selected||!m.certs[certState.selected])certState.selected=unlocked.length?unlocked[unlocked.length-1].id:"";
+  var sel=list.filter(function(ms){return ms.id===certState.selected})[0];
+  var name=certState.name||p.name;
+  host.innerHTML='<p class="more-note">'+T("完成里程碑就会解锁证书，成就只升不跌。拣一个已解锁里程碑，填学童名，就可以打印。","Milestones unlock certificates; achievements only go up. Pick an unlocked milestone, add the child's name, and print.","完成里程碑就會解鎖證書，成就只升不跌。揀一個已解鎖里程碑，填學童名，就可以列印。")+"</p>"
+    +'<div class="milestone-grid">'+list.map(function(ms){
+        var got=!!m.certs[ms.id];
+        return '<button type="button" class="milestone-card'+(got?"":" locked")+'" data-cert="'+ms.id+'" aria-pressed="'+(certState.selected===ms.id)+'" '+(got?"":"disabled")+">"
+          +'<span style="font-size:34px">'+ms.icon+"</span><b>"+esc(ms.label)+"</b><span>"
+          +(got?"✅ "+T("已解锁","Unlocked","已解鎖")+" · "+esc(m.certs[ms.id])
+               :T("进度 ","Progress ","進度 ")+Math.min(ms.value,ms.goal)+" / "+ms.goal)
+          +"</span></button>";
+      }).join("")+"</div>"
+    +(sel
+      ?'<label class="form-field" style="max-width:420px">'+T("证书上的学童名","Child's name on the certificate","證書上嘅學童名")
+        +'<input type="text" id="certNameInput" maxlength="20" value="'+esc(name)+'"></label>'
+        +'<div class="cert-preview"><div style="font-size:52px">🦁🏆</div>'
+        +'<div class="cert-title">'+T("成就证书","Certificate of Achievement","成就證書")+"</div>"
+        +"<p>"+T("兹证明","This certifies that","茲證明")+"</p>"
+        +'<div class="cert-name">'+esc(name)+"</div>"
+        +"<p>"+sel.icon+" "+esc(sel.label)+"<br>"
+        +T("在奇幻数字探险乐园努力练习，值得嘉许！","practised with great effort in Number Adventure Park. Well done!","喺奇幻數字探險樂園努力練習，值得嘉許！")+"</p>"
+        +"<p>"+T("日期：","Date: ","日期：")+esc(m.certs[sel.id])+"　⭐ "+(p.achievementStars||0)+"　🃏 "+Object.keys(p.cards||{}).length+"/100</p></div>"
+        +printButtonsHTML()
+      :'<p class="more-note">'+T("暂时未解锁里程碑，继续探险，好快就第一张证书啦。","No milestone unlocked yet — keep exploring and the first certificate is coming.","暫時未解鎖里程碑，繼續探險，好快就第一張證書啦。")+"</p>");
+  host.querySelectorAll("[data-cert]").forEach(function(b){
+    b.addEventListener("click",function(){certState.selected=b.dataset.cert;renderCertCard()});
+  });
+  var input=$("certNameInput");
+  if(input)input.addEventListener("input",function(){
+    certState.name=input.value;
+    var el=host.querySelector(".cert-name");if(el)el.textContent=input.value||p.name;
+  });
+  var printBtn=host.querySelector("[data-more-print-now]");
+  if(printBtn)printBtn.addEventListener("click",function(){
+    var nm=(certState.name||p.name);
+    printMore(T("成就证书","Certificate of Achievement","成就證書"),
+      '<div class="print-cert" style="border:8px double #8a5f00;border-radius:28px;padding:48px 36px;text-align:center;background:#fffdf4">'
+      +'<div style="font-size:64px">🦁🏆</div><h1>'+T("成就证书","Certificate of Achievement","成就證書")+"</h1>"
+      +"<p>"+T("兹证明","This certifies that","茲證明")+"</p>"
+      +'<div style="font-size:52px;font-weight:900;color:#6847c4">'+esc(nm)+"</div>"
+      +'<p style="font-size:24px;font-weight:800">'+sel.icon+" "+esc(sel.label)+"<br>"
+      +T("在奇幻数字探险乐园努力练习，值得嘉许！","practised with great effort in Number Adventure Park. Well done!","喺奇幻數字探險樂園努力練習，值得嘉許！")+"</p>"
+      +"<p>"+T("日期：","Date: ","日期：")+esc(m.certs[sel.id])+"　⭐ "+(p.achievementStars||0)+"　🃏 "+Object.keys(p.cards||{}).length+"/100</p></div>");
+  });
+  var dl=host.querySelector("[data-more-download]");
+  if(dl)dl.addEventListener("click",function(){if(printBtn)printBtn.click();downloadPrintable()});
+}
+
+/* ---------- 家長趨勢圖（7／30 日，本機數據＋AI 解讀） ---------- */
+var trendState={days:7};
+function trendData(days){
+  var p=profile(),rows=[];
+  for(var i=days-1;i>=0;i--){
+    var d=addDaysStr(todayStr(),-i);
+    var a=(p.activity&&p.activity[d])||{total:0,correct:0,hints:0,rounds:0};
+    rows.push({date:d,total:a.total||0,correct:a.correct||0,rounds:a.rounds||0,
+      acc:a.total?Math.round(a.correct/a.total*100):null});
+  }
+  return rows;
+}
+function recordSkillSnapshot(){
+  var p=profile(),m=ensureMore(p),t=todayStr(),snap={};
+  Object.keys(SKILLS).forEach(function(k){
+    var sk=(p.skills||{})[k]||{total:0,correct:0};
+    snap[k]=sk.total?Math.round(sk.correct/sk.total*100):null;
+  });
+  m.skillSnapshots[t]=snap;
+  var keys=Object.keys(m.skillSnapshots).sort();
+  if(keys.length>60)keys.slice(0,keys.length-60).forEach(function(k){delete m.skillSnapshots[k]});
+  saveStore();
+}
+function renderTrendCard(){
+  var host=$("trendCardBody");if(!host)return;
+  recordSkillSnapshot();
+  var days=trendState.days,rows=trendData(days);
+  var activeDays=rows.filter(function(r){return r.total>0}).length;
+  var totalQ=rows.reduce(function(s,r){return s+r.total},0);
+  var totalC=rows.reduce(function(s,r){return s+r.correct},0);
+  var maxTotal=Math.max(5,Math.max.apply(null,rows.map(function(r){return r.total})));
+  var W=720,H=240,padL=44,padB=34,padT=16;
+  var plotW=W-padL-16,plotH=H-padT-padB;
+  var bw=plotW/days;
+  var bars="",points=[];
+  rows.forEach(function(r,i){
+    var x=padL+i*bw+bw*0.18,w=bw*0.64;
+    var h=r.total/maxTotal*plotH,y=padT+plotH-h;
+    bars+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="5" fill="#4db8e8"><title>'+r.date+" · "+r.total+"</title></rect>";
+    if(days===7||i%5===0||i===days-1)
+      bars+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="14" fill="currentColor">'+r.date.slice(5)+"</text>";
+    if(r.acc!==null)points.push((x+w/2).toFixed(1)+","+(padT+plotH-(r.acc/100*plotH)).toFixed(1));
+  });
+  var svg='<svg class="trend-svg" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+esc(T("练习量同准确率趋势图","Practice volume and accuracy trend chart","練習量同準確率趨勢圖"))+'">'
+    +'<line x1="'+padL+'" y1="'+(padT+plotH)+'" x2="'+(W-16)+'" y2="'+(padT+plotH)+'" stroke="#cbb8ea" stroke-width="2"/>'
+    +bars
+    +(points.length>1?'<polyline points="'+points.join(" ")+'" fill="none" stroke="#be2a68" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>':"")
+    +points.map(function(pt){var xy=pt.split(",");return '<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="5" fill="#be2a68"/>'}).join("")
+    +"</svg>";
+  var p=profile(),m=ensureMore(p);
+  var snapDates=Object.keys(m.skillSnapshots).sort();
+  var skillRows=Object.keys(SKILLS).map(function(k){
+    var sk=(p.skills||{})[k]||{total:0,correct:0};
+    var now=sk.total?Math.round(sk.correct/sk.total*100):null;
+    var first=null;
+    for(var i=0;i<snapDates.length;i++){var v=m.skillSnapshots[snapDates[i]][k];if(v!==null&&v!==undefined){first=v;break}}
+    var delta=(now!==null&&first!==null&&snapDates.length>1)?now-first:null;
+    return {key:k,now:now,total:sk.total,delta:delta};
+  });
+  var aiText="";
+  if(activeDays<3||totalQ<10){
+    aiText=T("资料暂时唔够：需要至少 3 日有练习、合共 10 题，先至睇到可靠趋势。唔使急，每日一个回合慢慢累积。","Not enough data yet: at least 3 practice days and 10 questions are needed for a reliable trend. One gentle round a day will build it up.","資料暫時唔夠：需要至少 3 日有練習、合共 10 題，先至睇到可靠趨勢。唔使急，每日一個回合慢慢累積。");
+  }else{
+    var accAll=Math.round(totalC/totalQ*100);
+    var half=Math.floor(rows.length/2);
+    var firstHalf=rows.slice(0,half),secondHalf=rows.slice(half);
+    function accOf(list){var q=list.reduce(function(s,r){return s+r.total},0),c=list.reduce(function(s,r){return s+r.correct},0);return q?Math.round(c/q*100):null}
+    var a1=accOf(firstHalf),a2=accOf(secondHalf);
+    var dir=(a1!==null&&a2!==null)?(a2-a1>=5?"up":(a2-a1<=-5?"down":"steady")):"steady";
+    aiText=T("过去 ","In the past ","過去 ")+days+T(" 日练习咗 "," days: "," 日練習咗 ")+totalQ+T(" 题，整体准确率 "," questions, overall accuracy "," 題，整體準確率 ")+accAll+"%。"
+      +(dir==="up"?T("后半段准确率上升紧，提示可以慢慢减少，等小朋友自己试多啲。","Accuracy is rising in the second half — hints can gently fade so the child tries more independently.","後半段準確率上升緊，提示可以慢慢減少，等小朋友自己試多啲。")
+        :dir==="down"?T("后半段准确率回落，可能攰或者题目变难；建议转轻松模式、2 个选项，唔好加压。","Accuracy dipped in the second half — tiredness or harder questions may be the cause. Try gentle mode with 2 choices, no pressure.","後半段準確率回落，可能攰或者題目變難；建議轉輕鬆模式、2 個選項，唔好加壓。")
+        :T("准确率大致稳定，节奏啱啱好，继续每日短练习就得。","Accuracy is broadly steady — the pace suits the child. Keep up short daily practice.","準確率大致穩定，節奏啱啱好，繼續每日短練習就得。"));
+  }
+  host.innerHTML='<div class="chip-row" role="group">'
+    +'<button type="button" class="chip-btn" data-trend-days="7" aria-pressed="'+(days===7)+'">7 '+T("日","days","日")+"</button>"
+    +'<button type="button" class="chip-btn" data-trend-days="30" aria-pressed="'+(days===30)+'">30 '+T("日","days","日")+"</button></div>"
+    +'<div class="trend-legend"><span>🟦 '+T("每日练习量（题）","Questions per day","每日練習量（題）")+'</span><span>🩷 '+T("准确率 %","Accuracy %","準確率 %")+"</span></div>"
+    +svg
+    +'<p class="more-note">'+T("有练习日子：","Practice days: ","有練習日子：")+activeDays+" / "+days+"　"+T("合共：","Total: ","合共：")+totalQ+" "+T("题","questions","題")
+    +(totalQ?"　"+T("准确率","Accuracy","準確率")+" "+Math.round(totalC/totalQ*100)+"%":"")+"</p>"
+    +"<h4>"+T("能力变化（现时准确率）","Skill change (current accuracy)","能力變化（現時準確率）")+"</h4>"
+    +(snapDates.length<2?'<p class="more-note">'+T("能力快照由今日开始记录，隔几日再嚟就睇到变化；唔会用估算扮真实变化。","Skill snapshots start recording today; come back in a few days to see change. Estimates are never dressed up as real change.","能力快照由今日開始記錄，隔幾日再嚟就睇到變化；唔會用估算扮真實變化。")+"</p>":"")
+    +skillRows.map(function(s){
+        return '<div class="mastery-row"><span>'+SKILLS[s.key].icon+" "+esc(typeof skillLabelAI==="function"?skillLabelAI(s.key):SKILLS[s.key].label)+"</span>"
+          +'<div class="progress-track"><div class="progress-fill" style="width:'+(s.now||0)+'%"></div></div>'
+          +"<span>"+(s.now===null?T("未有纪录","No record yet","未有紀錄"):s.now+"%"+(s.delta!==null?" ("+(s.delta>=0?"+":"")+s.delta+"%)":""))+"</span></div>";
+      }).join("")
+    +'<div class="hundred-detail" style="margin-top:16px">🤖 <b>'+T("AI 分析解读（本机规则）","AI interpretation (local rules)","AI 分析解讀（本機規則）")+"</b><br>"+esc(aiText)
+    +'<br><a href="#aiCard">'+T("去睇完整 AI 分析同 7 日计划","See full AI analysis and 7-day plan","去睇完整 AI 分析同 7 日計劃")+"</a></div>";
+  host.querySelectorAll("[data-trend-days]").forEach(function(b){
+    b.addEventListener("click",function(){trendState.days=parseInt(b.dataset.trendDays,10);renderTrendCard()});
+  });
+}
+
+/* ---------- 家長／老師教學中心 ---------- */
+function renderTeachCard(){
+  var host=$("teachCardBody");if(!host)return;
+  var prefs=morePrefs();
+  host.innerHTML=
+    (prefs.guideSeen?"":'<div class="hundred-detail">👋 <b>'+T("首次使用引导","First-time guide","首次使用引導")+"</b><ol class=\"teach-list\">"
+      +"<li>"+T("首頁揀精神状态，撳绿色大掣开始，今日只做一件事。","On the home screen choose how the child feels, tap the big green button — one thing today.","首頁揀精神狀態，撳綠色大掣開始，今日只做一件事。")+"</li>"
+      +"<li>"+T("答题时可以先听三语、开数感小帮手；答错唔扣星。","During questions, listen in three languages or open the number-sense helper first. Wrong tries lose no stars.","答題時可以先聽三語、開數感小幫手；答錯唔扣星。")+"</li>"
+      +"<li>"+T("更多玩法收埋喺首頁「更多探险选择」入面，唔会逼爆首頁。","More games live under “More adventure choices” on the home screen, keeping it uncluttered.","更多玩法收埋喺首頁「更多探險選擇」入面，唔會逼爆首頁。")+"</li></ol>"
+      +'<button type="button" class="big-btn jelly-btn btn-green" data-guide-done>✅ '+T("知道啦","Got it","知道啦")+"</button></div>")
+    +"<h4>"+T("按年龄／能力使用建议","Guidance by age and ability","按年齡／能力使用建議")+"</h4>"
+    +'<ul class="teach-list">'
+    +"<li><b>K1（1–10）：</b>"+T("每日 3–5 题，十格阵逐粒数；用每日一数同口诀卡做热身。","3–5 questions a day, count the ten-frame one by one; warm up with Number of the Day and rhyme cards.","每日 3–5 題，十格陣逐粒數；用每日一數同口訣卡做熱身。")+"</li>"
+    +"<li><b>K2（11–20）：</b>"+T("重点 teen 同 ty 对比，百数表睇 +1 规律。","Focus on teen vs ty contrast; use the hundred chart for +1 patterns.","重點 teen 同 ty 對比，百數表睇 +1 規律。")+"</li>"
+    +"<li><b>K3（21–50）：</b>"+T("廿／卅／卌口语、位值积木、天平比较大小。","Colloquial 廿/卅/卌, place-value blocks, and the balance game.","廿／卅／卌口語、位值積木、天平比較大小。")+"</li>"
+    +"<li><b>P1–P3（51–100）：</b>"+T("百数表 +10 规律、估数、拼写挑战，生活任务迁移。","Hundred-chart +10 patterns, estimation, spelling challenges, life-transfer missions.","百數表 +10 規律、估數、拼寫挑戰，生活任務遷移。")+"</li>"
+    +"<li><b>SEN：</b>"+T("护眼／Irlen 主题、专注模式、减少动画、2 个选项、慢语速；攰就休息，唔好追进度。","Soft/Irlen themes, focus mode, reduced motion, 2 choices, slower speech; rest when tired, never chase progress.","護眼／Irlen 主題、專注模式、減少動畫、2 個選項、慢語速；攰就休息，唔好追進度。")+"</li></ul>"
+    +"<h4>❓ FAQ</h4>"
+    +'<details class="fold-box"><summary>'+T("冇网络用唔用到？","Does it work without internet?","冇網絡用唔用到？")+"</summary><p class=\"more-note\">"
+      +T("用到。真离线、零外部依赖；只有喺 GitHub Pages 先会温和检查新版本，离线唔会报错。","Yes. Truly offline with zero external dependencies. Only on GitHub Pages does it gently check for a new version; offline it never errors.","用到。真離線、零外部依賴；只有喺 GitHub Pages 先會溫和檢查新版本，離線唔會報錯。")+"</p></details>"
+    +'<details class="fold-box"><summary>'+T("进度会唔会唔见？","Will progress be lost?","進度會唔會唔見？")+"</summary><p class=\"more-note\">"
+      +T("进度存喺装置，更新保留进度；换机请用汇出／汇入。成就星只升不跌。","Progress stays on the device and survives updates; use export/import when changing devices. Achievement stars only go up.","進度存喺裝置，更新保留進度；換機請用匯出／匯入。成就星只升不跌。")+"</p></details>"
+    +'<details class="fold-box"><summary>'+T("点解唔排名？","Why no ranking?","點解唔排名？")+"</summary><p class=\"more-note\">"
+      +T("SEN 友善原则：只同自己之前比较，唔同其他小朋友比较，避免挫败感。","SEN-friendly principle: compare only with the child's own past, never with other children, to avoid discouragement.","SEN 友善原則：只同自己之前比較，唔同其他小朋友比較，避免挫敗感。")+"</p></details>"
+    +'<details class="fold-box"><summary>'+T("提示太频密点算？","What if pop-ups are too frequent?","提示太頻密點算？")+"</summary><p class=\"more-note\">"
+      +T("底部提示可以拣「今日不再弹」；专注／减少动画模式唔会自动弹，只显示铃铛通知中心。","Tap “No more today” on any bottom notice. Focus/reduced-motion mode never auto-pops; notices wait in the bell centre.","底部提示可以揀「今日不再彈」；專注／減少動畫模式唔會自動彈，只顯示鈴鐺通知中心。")+"</p></details>"
+    +'<div class="more-actions">'
+    +'<button type="button" class="big-btn jelly-btn btn-green" data-teach-print-card>🖨️ '+T("打印一页上手卡","Print one-page starter card","列印一頁上手卡")+"</button>"
+    +'<button type="button" class="big-btn jelly-btn btn-blue" data-teach-print-check>📋 '+T("打印试点观察清单","Print pilot observation checklist","列印試點觀察清單")+"</button></div>"
+    +'<p class="more-note">'+T("程式版本：","App version: ","程式版本：")+"v"+APP_VERSION
+    +T("。新版本只喺 GitHub Pages 温和提示，可稍后／跳过，更新保留进度。",". New versions are only gently announced on GitHub Pages; snooze or skip any version, and updates keep progress.","。新版本只喺 GitHub Pages 溫和提示，可稍後／跳過，更新保留進度。")+"</p>";
+  var done=host.querySelector("[data-guide-done]");
+  if(done)done.addEventListener("click",function(){
+    var pr=morePrefs();pr.guideSeen=true;saveMorePrefs(pr);renderTeachCard();
+  });
+  host.querySelector("[data-teach-print-card]").addEventListener("click",function(){
+    printMore(T("一页上手卡","One-page starter card","一頁上手卡"),
+      '<h1 style="text-align:center">🦁 '+T("奇幻数字探险乐园 · 一页上手卡","Number Adventure Park · One-page starter card","奇幻數字探險樂園 · 一頁上手卡")+"</h1>"
+      +'<ol style="font-size:22px;line-height:2;font-weight:800">'
+      +"<li>"+T("首頁揀精神，撳绿色大掣，今日只做一件事。","Choose how the child feels, tap the big green button — one thing today.","首頁揀精神，撳綠色大掣，今日只做一件事。")+"</li>"
+      +"<li>"+T("先听三语、开数感小帮手，再答题；答错唔扣星。","Listen in three languages, open the helper, then answer. Wrong tries lose no stars.","先聽三語、開數感小幫手，再答題；答錯唔扣星。")+"</li>"
+      +"<li>"+T("攰就撳休息，深呼吸；唔追进度。","Tired? Tap rest and breathe. Never chase progress.","攰就撳休息，深呼吸；唔追進度。")+"</li>"
+      +"<li>"+T("更多玩法：每日一数、百数表、估数、天平、口诀、双人友谊。","More games: Number of the Day, hundred chart, estimation, balance, rhymes, friendship mode.","更多玩法：每日一數、百數表、估數、天平、口訣、雙人友誼。")+"</li>"
+      +"<li>"+T("家长区（加法锁）：AI 分析、趋势图、证书、教学中心、工作纸、汇出。","Parent area (addition lock): AI analysis, trends, certificates, teaching centre, worksheets, export.","家長區（加法鎖）：AI 分析、趨勢圖、證書、教學中心、工作紙、匯出。")+"</li>"
+      +"<li>"+T("真离线、无广告；成就星只升不跌；唔排名。","Truly offline, no ads; stars only go up; no ranking.","真離線、無廣告；成就星只升不跌；唔排名。")+"</li></ol>"
+      +'<p style="text-align:center;font-weight:800">v'+APP_VERSION+" · "+todayStr()+"</p>");
+  });
+  host.querySelector("[data-teach-print-check]").addEventListener("click",function(){
+    var items=[
+      T("小朋友能唔能自己揀精神状态同开始？","Can the child choose mood and start independently?","小朋友能唔能自己揀精神狀態同開始？"),
+      T("三语朗读边种最帮到佢？","Which reading language helps most?","三語朗讀邊種最幫到佢？"),
+      T("数感小帮手开定关效果好啲？","Is the number-sense helper better on or off?","數感小幫手開定關效果好啲？"),
+      T("答错时情绪点？渐隐引导够唔够？","How is the child after a wrong try? Is gentle fading enough?","答錯時情緒點？漸隱引導夠唔夠？"),
+      T("一回合 5 题会唔会太长？攰模式 3 题啱唔啱？","Is 5 questions too long? Does tired mode (3) suit better?","一回合 5 題會唔會太長？攰模式 3 題啱唔啱？"),
+      T("边种题型最投入？边种最抗拒？","Which question type engages most? Which is resisted?","邊種題型最投入？邊種最抗拒？"),
+      T("更多玩法边个最受欢迎？","Which extra game is most popular?","更多玩法邊個最受歡迎？"),
+      T("提示 pop-up 会唔会骚扰？铃铛够唔够？","Do pop-ups disturb? Is the bell centre enough?","提示 pop-up 會唔會騷擾？鈴鐺夠唔夠？"),
+      T("版面有冇遮挡／太逼？边个尺寸？","Any overlap or crowding? On which screen size?","版面有冇遮擋／太逼？邊個尺寸？"),
+      T("下星期目标：等级／回合数／重点数字","Next week's goal: level / rounds / focus numbers","下星期目標：等級／回合數／重點數字")
+    ];
+    printMore(T("试点观察清单","Pilot observation checklist","試點觀察清單"),
+      '<h1 style="text-align:center">📋 '+T("试点观察清单","Pilot observation checklist","試點觀察清單")+"</h1>"
+      +"<p>"+T("学童：","Child: ","學童：")+esc(profile().name)+"　"+T("日期：","Date: ","日期：")+todayStr()+"　"+T("观察者：","Observer: ","觀察者：")+"____________</p>"
+      +'<ul class="check-list" style="list-style:none;padding:0;font-size:21px;line-height:2.1;font-weight:700">'
+      +items.map(function(x){return "<li>☐ "+esc(x)+"</li>"}).join("")+"</ul>"
+      +"<p>"+T("备注：","Notes: ","備註：")+"________________________________________</p>");
+  });
+}
+
+/* ---------- 更多玩法主頁 ---------- */
+var MORE_PANELS={
+  daily:{icon:"🌞",render:renderDailyPanel,
+    title:function(){return T("每日一数","Number of the Day","每日一數")},
+    desc:function(){return T("每日一张卡，错过可补玩","One card a day, catch up any time","每日一張卡，錯過可補玩")}},
+  hundred:{icon:"💯",render:renderHundredPanel,
+    title:function(){return T("百数表探索","Hundred-chart explorer","百數表探索")},
+    desc:function(){return T("1–100、+1／+10 规律、单双分色","1–100, +1/+10 patterns, odd/even","1–100、+1／+10 規律、單雙分色")}},
+  estimate:{icon:"🫙",render:renderEstimatePanel,
+    title:function(){return T("估数小游戏","Estimation game","估數小遊戲")},
+    desc:function(){return T("估一估罐入面有几多粒","Guess how many candies in the jar","估一估罐入面有幾多粒")}},
+  balance:{icon:"⚖️",render:renderBalancePanel,
+    title:function(){return T("比较大小天平","Which side is bigger?","比較大小天平")},
+    desc:function(){return T("边边大啲？位值积木帮手","Which is bigger? Place-value help","邊邊大啲？位值積木幫手")}},
+  chant:{icon:"🎵",render:renderChantPanel,
+    title:function(){return T("数字口诀卡","Number rhyme cards","數字口訣卡")},
+    desc:function(){return T("广东话口诀，三语朗读可打印","Cantonese rhymes, trilingual, printable","廣東話口訣，三語朗讀可列印")}},
+  duo:{icon:"💛",render:renderDuoPanel,
+    title:function(){return T("亲子双人友谊模式","Two-player friendship mode","親子雙人友誼模式")},
+    desc:function(){return T("轮流答，共同储魔法币","Take turns, save coins together","輪流答，共同儲魔法幣")}}
+};
+var currentMorePanel="";
+function renderMoreHub(){
+  $("moreTitle").textContent="🎡 "+T("更多玩法","More ways to play","更多玩法");
+  $("moreBackBtn").textContent="🏠 "+T("返乐园","Back to park","返樂園");
+  $("moreVersionLine").textContent=T("奇幻数字探险乐园","Number Adventure Park","奇幻數字探險樂園")+" v"+APP_VERSION+" · "+T("无广告 · 真离线","No ads · Truly offline","無廣告 · 真離線");
+  $("moreHub").innerHTML='<div class="more-hub-grid">'+Object.keys(MORE_PANELS).map(function(id){
+      var p=MORE_PANELS[id];
+      return '<button type="button" class="more-hub-card" data-more-open="'+id+'" aria-pressed="'+(currentMorePanel===id)+'">'
+        +'<span class="f-emoji">'+p.icon+"</span><b>"+esc(p.title())+"</b><span>"+esc(p.desc())+"</span></button>";
+    }).join("")+"</div>";
+  $("moreHub").querySelectorAll("[data-more-open]").forEach(function(b){
+    b.addEventListener("click",function(){openMorePanel(b.dataset.moreOpen)});
+  });
+}
+function openMorePanel(id){
+  if(!MORE_PANELS[id])id="daily";
+  currentMorePanel=id;
+  if(document.body.dataset.screen!=="moreScreen")showScreen("moreScreen");
+  renderMoreHub();
+  MORE_PANELS[id].render($("morePanelHost"));
+  renderTop();
+  setTimeout(function(){
+    var host=$("morePanelHost");
+    if(host)host.scrollIntoView({behavior:"smooth",block:"start"});
+  },60);
+}
+
+/* ---------- 家長區新卡片注入 ---------- */
+function injectParentCards(){
+  var parent=$("parentScreen");if(!parent||$("trendCard"))return;
+  var anchor=$("aiCard");
+  var html='<section class="card parent-card" id="trendCard" data-no-translate>'
+    +"<h3>📈 "+T("家长趋势图（7／30 日）","Parent trend chart (7/30 days)","家長趨勢圖（7／30 日）")+"</h3>"
+    +'<div id="trendCardBody"></div></section>'
+    +'<section class="card parent-card" id="certCard" data-no-translate>'
+    +"<h3>🏆 "+T("成就证书","Achievement certificates","成就證書")+"</h3>"
+    +'<div id="certCardBody"></div></section>'
+    +'<section class="card parent-card" id="teachCard" data-no-translate>'
+    +"<h3>🧑‍🏫 "+T("家长／老师教学中心","Parent / teacher centre","家長／老師教學中心")+"</h3>"
+    +'<div id="teachCardBody"></div></section>';
+  var wrap=document.createElement("div");wrap.innerHTML=html;
+  var nodes=Array.prototype.slice.call(wrap.children);
+  if(anchor&&anchor.nextSibling){
+    nodes.reverse().forEach(function(n){parent.insertBefore(n,anchor.nextSibling)});
+  }else{
+    nodes.forEach(function(n){parent.appendChild(n)});
+  }
+}
+function renderParentExtras(){
+  injectParentCards();
+  renderTrendCard();renderCertCard();renderTeachCard();
+}
+
+/* ---------- 鈴鐺注入 ---------- */
+function injectBell(){
+  if($("noticeBellBtn"))return;
+  var topbar=document.querySelector(".topbar");if(!topbar)return;
+  var wrap=document.createElement("span");
+  wrap.className="bell-wrap";wrap.setAttribute("data-no-translate","");
+  wrap.innerHTML='<button type="button" class="tool-btn jelly-btn btn-yellow" id="noticeBellBtn" aria-label="🔔">🔔</button>'
+    +'<span class="bell-badge" id="bellBadge" style="display:none">0</span>';
+  var sen=$("openSenBtn");
+  if(sen)topbar.insertBefore(wrap,sen);else topbar.appendChild(wrap);
+  $("noticeBellBtn").addEventListener("click",toggleNoticeCenter);
+}
+
+/* ---------- 接入原有流程 ---------- */
+if(SCREENS.indexOf("moreScreen")===-1)SCREENS.push("moreScreen");
+var _moreShowScreen=showScreen;
+showScreen=function(id){
+  _moreShowScreen(id);
+  if(id==="moreScreen"){
+    document.querySelectorAll("[data-nav]").forEach(function(b){b.classList.toggle("active",b.dataset.nav==="adventure")});
+    renderMoreHub();
+    if(currentMorePanel&&MORE_PANELS[currentMorePanel])MORE_PANELS[currentMorePanel].render($("morePanelHost"));
+    renderTop();
+  }
+  if(id==="parentScreen")renderParentExtras();
+  refreshBell();
+  if(id!=="gameScreen")setTimeout(showNextNotice,700);
+};
+var _moreRenderParent=renderParent;
+renderParent=function(){_moreRenderParent();renderParentExtras()};
+document.addEventListener("click",function(e){
+  var speakBtn=e.target.closest("[data-more-speak]");
+  if(speakBtn){speakNumber(parseInt(speakBtn.dataset.n,10),speakBtn.dataset.moreSpeak,speakBtn,false);return}
+  if(e.target.closest("[data-more-print-now]")){
+    var area=$("printArea");
+    if(area&&!area.classList.contains("hidden"))area.scrollIntoView({behavior:"smooth",block:"start"});
+    toast(T("预览在下方；用浏览器／装置的打印功能，或下载可打印 HTML 再打印。","Preview is below; print from your browser/device, or download the printable HTML first.","預覽喺下方；用瀏覽器／裝置嘅列印功能，或下載可列印 HTML 再列印。"));
+    return;
+  }
+  if(e.target.closest("[data-more-download]")){downloadPrintable();return}
+});
+var goMore=$("goMoreBtn");
+if(goMore)goMore.addEventListener("click",function(){showScreen("moreScreen")});
+document.querySelectorAll("[data-ui-lang]").forEach(function(b){
+  b.addEventListener("click",function(){
+    setTimeout(function(){
+      renderMoreHub();
+      if(currentMorePanel&&MORE_PANELS[currentMorePanel]&&document.body.dataset.screen==="moreScreen")
+        MORE_PANELS[currentMorePanel].render($("morePanelHost"));
+      if(!$("parentScreen").classList.contains("hidden"))renderParentExtras();
+      refreshBell();
+    },60);
+  });
+});
+
+/* ---------- 初始化 ---------- */
+ensureMore(profile());saveStore();
+injectBell();injectParentCards();renderMoreHub();refreshBell();
+checkForUpdate();
+setTimeout(showNextNotice,1600);
+window.__NAP_TEST__=Object.assign(window.__NAP_TEST__||{},{
+  appVersion:APP_VERSION,compareVersion:compareVersion,checkForUpdate:checkForUpdate,
+  dailyNumberFor:dailyNumberFor,currentNotices:currentNotices,openMorePanel:openMorePanel,
+  milestoneList:milestoneList,trendData:trendData,ensureMore:ensureMore,
+  renderTrendCard:renderTrendCard,renderCertCard:renderCertCard,renderTeachCard:renderTeachCard,
+  getPendingVersion:function(){return pendingVersion}
+});
+
 </script>
 </body>
 </html>
