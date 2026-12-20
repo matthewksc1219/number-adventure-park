@@ -1,1 +1,10 @@
-{"version":"2.0.0"}
+{
+  "version": "2.1.0",
+  "released": "2026-12-20",
+  "url": "https://matthewksc1219.github.io/number-adventure-park/",
+  "notes": {
+    "zh-Hant": "家長專區新增一分鐘週報：最近 7 日玩咗幾日、首答、回合、練得最多等級、最穩陣技能同一步陪練建議，本機生成唔上傳唔排名，可一鍵複製三語週報。",
+    "zh-Hans": "家长专区新增一分钟周报：最近 7 日玩了几日、首答、回合、练得最多等级、最稳阵技能和一步陪练建议，本机生成不上传不排名，可一键复制三语周报。",
+    "en": "New one-minute parent weekly report: days played, first answers, rounds, most-practised level, steadiest skill and one gentle next step for the last 7 days. Generated on-device, nothing uploaded, no ranking; copy it in three languages."
+  }
+}

@@ -1111,6 +1111,25 @@ html[lang="en"] .seg-control button{font-size:16px}
 html[lang="en"] .parent-jump a{font-size:16px}
 
 </style>
+<style id="overflow-guard">
+/* 移動端溢出防護（2026-12-19 統一標準）：唔畀任何元素撐闊頁面 */
+html,body{overflow-x:clip;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+img,video{height:auto}
+pre{max-width:100%;overflow-x:auto}
+table{max-width:100%}
+input,select,textarea{max-width:100%}
+input[type="file"]{width:100%}
+label{max-width:100%}
+.modalbox,.dialog,[role="dialog"]{max-width:calc(100vw - 24px)}
+.bottom-nav,.bottomnav,.tabbar{padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:768px){
+  input,select,textarea{font-size:max(16px,1em) !important} /* 防 iOS 聚焦自動放大 */
+  header,.topbar,.headtools{flex-wrap:wrap}
+  .table-wrap,.table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+}
+</style>
 </head>
 <body data-theme="vivid">
 <div class="sky" aria-hidden="true">
@@ -1409,8 +1428,17 @@ html[lang="en"] .parent-jump a{font-size:16px}
     <div class="guide-bar"><div class="guide-step now"><b>而家做咩</b>睇能力、試點同趨勢</div><div class="guide-step"><b>撳邊度</b>針對練習／生成教材</div><div class="guide-step"><b>做完去邊</b>匯出摘要或返首頁</div></div>
 
     <nav class="parent-jump" aria-label="進階模式快速前往">
-      <a href="#aiCard">🤖 AI 分析</a><a href="#trendCard">📈 趨勢圖</a><a href="#certCard">🏆 成就證書</a><a href="#teachCard">🧑‍🏫 教學中心</a><a href="#abilityCard">🧭 能力地圖</a><a href="#agentCard">🔑 AI Agent</a><a href="#pilotCard">🗓️ 試點</a><a href="#teacherCard">📝 工作紙</a><a href="#compareCard">🔎 產品比較</a><a href="#exportCard">💾 匯出</a>
+      <a href="#weeklyCard">📅 一分鐘週報</a><a href="#aiCard">🤖 AI 分析</a><a href="#trendCard">📈 趨勢圖</a><a href="#certCard">🏆 成就證書</a><a href="#teachCard">🧑‍🏫 教學中心</a><a href="#abilityCard">🧭 能力地圖</a><a href="#agentCard">🔑 AI Agent</a><a href="#pilotCard">🗓️ 試點</a><a href="#teacherCard">📝 工作紙</a><a href="#compareCard">🔎 產品比較</a><a href="#exportCard">💾 匯出</a>
     </nav>
+    <section class="card parent-card" id="weeklyCard">
+      <h3>📅 家長一分鐘週報（最近 7 日）</h3>
+      <p class="status-note">一眼睇到今週玩咗幾日、練咗乜、邊度穩陣同下一步點陪練。全部喺呢部裝置本機計，唔上傳、唔排名、唔同其他小朋友比較。</p>
+      <div id="weeklyBody" aria-live="polite"></div>
+      <div class="parent-actions">
+        <button type="button" class="big-btn jelly-btn btn-blue" id="copyWeeklyBtn">📋 一鍵複製週報</button>
+      </div>
+      <textarea id="weeklyText" rows="7" style="width:100%;margin-top:14px;font-size:17px;line-height:1.7;border-radius:16px;padding:14px" readonly aria-label="家長一分鐘週報文字" placeholder="撳上面個掣，週報文字會喺呢度出現，方便複製分享俾老師或家人。"></textarea>
+    </section>
     <section class="card parent-card" id="aiCard">
       <h3>🤖 AI 分析（本機規則，無 Key 都用到）</h3>
       <p class="status-note">按能力地圖、錯因、提示次數、重溫到期同今日心情，生成掌握預測、最需要練嘅 3 個數字、未來 7 日溫和計劃同下一步練習。掌握預測係誠實標示嘅教學估算，唔係診斷，唔排名。</p>
@@ -2038,7 +2066,7 @@ function normalizeProfile(raw){
   p.skills=emptySkills();
   if(raw.skills&&typeof raw.skills==="object")Object.keys(SKILLS).forEach(function(k){var sk=raw.skills[k]||{};p.skills[k]={total:Math.max(0,Math.floor(numOr(sk.total,0))),correct:Math.max(0,Math.floor(numOr(sk.correct,0))),hints:Math.max(0,Math.floor(numOr(sk.hints,0))),lastDate:String(sk.lastDate||"").slice(0,10)}});
   p.activity=(raw.activity&&typeof raw.activity==="object")?raw.activity:{};
-  Object.keys(p.activity).forEach(function(k){var a=p.activity[k];if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!a||typeof a!=="object")delete p.activity[k];else p.activity[k]={total:Math.max(0,Math.floor(numOr(a.total,0))),correct:Math.max(0,Math.floor(numOr(a.correct,0))),hints:Math.max(0,Math.floor(numOr(a.hints,0))),rounds:Math.max(0,Math.floor(numOr(a.rounds,0)))}});
+  Object.keys(p.activity).forEach(function(k){var a=p.activity[k];if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!a||typeof a!=="object")delete p.activity[k];else p.activity[k]={total:Math.max(0,Math.floor(numOr(a.total,0))),correct:Math.max(0,Math.floor(numOr(a.correct,0))),hints:Math.max(0,Math.floor(numOr(a.hints,0))),rounds:Math.max(0,Math.floor(numOr(a.rounds,0))),levels:(function(){var o={},src=(a.levels&&typeof a.levels==="object")?a.levels:{};[1,2,3,4].forEach(function(lv){o[lv]=Math.max(0,Math.floor(numOr(src[lv],0)))});return o})()}});
   p.feedback=Array.isArray(raw.feedback)?raw.feedback.slice(-60).map(function(f){f=(f&&typeof f==="object")?f:{};return{date:String(f.date||"").slice(0,10),source:String(f.source||"parent").slice(0,20),difficulty:["easy","justRight","hard"].indexOf(f.difficulty)>-1?f.difficulty:"",engagement:["engaged","needsRest"].indexOf(f.engagement)>-1?f.engagement:"",hints:["enough","more","less"].indexOf(f.hints)>-1?f.hints:""}}):[];
   var pilotRaw=(raw.pilot&&typeof raw.pilot==="object")?raw.pilot:{};
   var pilotDuration=[2,4,6].indexOf(Math.floor(numOr(pilotRaw.durationWeeks,4)))>-1?Math.floor(numOr(pilotRaw.durationWeeks,4)):4;
@@ -2743,7 +2771,7 @@ function recordFirstTry(correct,chosen,attempt){
   }
   p.numberStats[n]=ns;
   recordSkill(game.skillFocus||skillForType(game.type),correct,game.hintUses||0);
-  recordActivity(correct,game.hintUses||0,false);
+  recordActivity(correct,game.hintUses||0,false,lv);
   p.recent=(p.recent||[]).concat([{level:lv,correct:!!correct,hints:game.hintUses||0,date:todayStr()}]).slice(-30);
   scheduleReview(n,correct,game.isDueReview);
   saveStore();
@@ -3006,6 +3034,71 @@ function openParentLock(){
   openModal("lockModal");
   setTimeout(function(){$("lockAnswer").focus()},150);
 }
+
+/* ===== 家長一分鐘週報（最近 7 日，本機生成，唔上傳唔排名） ===== */
+/* WEEKLY-START */
+function weeklyStatsFrom(activity,skills,today){
+  var from=addDaysStr(today,-6),days=0,total=0,correct=0,hints=0,rounds=0,levels={1:0,2:0,3:0,4:0};
+  Object.keys(activity||{}).forEach(function(date){
+    if(date<from||date>today)return;
+    var a=activity[date]||{};
+    var t=Math.max(0,a.total|0),r=Math.max(0,a.rounds|0);
+    if(t>0||r>0)days++;
+    total+=t;correct+=Math.max(0,a.correct|0);hints+=Math.max(0,a.hints|0);rounds+=r;
+    if(a.levels)[1,2,3,4].forEach(function(lv){levels[lv]+=Math.max(0,a.levels[lv]|0)});
+  });
+  var topLevel=0,topCount=0;
+  [1,2,3,4].forEach(function(lv){if(levels[lv]>topCount){topCount=levels[lv];topLevel=lv}});
+  var steady="",steadyAcc=-1,weak="",weakAcc=2;
+  Object.keys(skills||{}).forEach(function(k){
+    var sk=skills[k]||{};if(!(sk.total>=5))return;
+    var acc=sk.correct/sk.total;
+    if(acc>steadyAcc){steadyAcc=acc;steady=k}
+    if(acc<weakAcc){weakAcc=acc;weak=k}
+  });
+  return{from:from,to:today,days:days,total:total,correct:correct,hints:hints,rounds:rounds,
+    topLevel:topLevel,topCount:topCount,steadySkill:steady,steadyAcc:steady?Math.round(steadyAcc*100):null,
+    weakSkill:weak,weakAcc:weak?Math.round(weakAcc*100):null};
+}
+/* WEEKLY-END */
+function wT(zhHans,en,zhHant){return uiPrefs.lang==="en"?en:(uiPrefs.lang==="zh-Hans"?zhHans:zhHant)}
+function weeklySuggestion(w,due){
+  if(!w.total&&!w.rounds)return wT("今周未玩都完全没关系，休息也是学习的一部分；想玩时由 5 题轻松开始就可以。","No play this week is completely fine — rest is part of learning. When ready, start gently with 5 questions.","今週未玩都完全冇關係，休息都係學習嘅一部分；想玩嗰陣由 5 題輕鬆開始就得。");
+  if(due.length)return wT("下一步：先陪练到期复习数字 ","Next step: gently review the due numbers first: ","下一步：先陪練到期重溫數字 ")+due.slice(0,5).join(wT("、",", ","、"))+wT("，答对给最高星。"," — top stars for correct answers.","，答啱畀最高星。");
+  if(w.weakSkill&&w.weakSkill!==w.steadySkill)return wT("下一步：轻松陪练「","Next step: gently practise “","下一步：輕鬆陪練「")+skillLabelAI(w.weakSkill)+wT("」5 题，提示照用，不用急。","” for 5 questions; hints are welcome, no rush.","」5 題，提示照用，唔使急。");
+  return wT("下一步：照这个节奏再玩一回合 5 题就可以，玩得开心最重要。","Next step: one more gentle round of 5 questions at this pace is plenty — enjoying it matters most.","下一步：照呢個節奏再玩一回合 5 題就夠，玩得開心最重要。");
+}
+function buildWeeklyText(){
+  var p=profile(),w=weeklyStatsFrom(p.activity,p.skills,todayStr()),due=dueNumbers();
+  var lines=[];
+  lines.push(wT("🦁 奇幻数字探险乐园 · 家长一分钟周报","🦁 Number Adventure Park · One-minute parent weekly report","🦁 奇幻數字探險樂園 · 家長一分鐘週報"));
+  lines.push(wT("小朋友：","Child: ","小朋友：")+p.name+wT("　最近 7 日（","　Last 7 days (","　最近 7 日（")+w.from+" – "+w.to+")");
+  if(!w.total&&!w.rounds){lines.push(weeklySuggestion(w,due));return lines.join("\n")}
+  lines.push(wT("玩了 ","Played on ","玩咗 ")+w.days+wT(" 日　首答 "," days · First answers: "," 日　首答 ")+w.total+wT(" 题，答对 "," questions, "," 題，啱 ")+w.correct+wT(" 题"," correct"," 題")+(w.total?wT("（"," (","（")+Math.round(w.correct/w.total*100)+"%）":""));
+  lines.push(wT("完成回合 ","Rounds finished: ","完成回合 ")+w.rounds+wT("　用了提示 "," · Hints used: ","　用咗提示 ")+w.hints+wT(" 次",""," 次"));
+  if(w.topLevel){var lv=LEVELS[w.topLevel-1];lines.push(wT("练得最多：","Most practised: ","練得最多：")+lv.name+wT("（数字 "," (numbers ","（數字 ")+lv.range[0]+"–"+lv.range[1]+wT("，",", ","，")+w.topCount+wT(" 题）"," questions)"," 題）"))}
+  if(w.steadySkill)lines.push(wT("累积最稳阵技能：","Steadiest skill so far: ","累計最穩陣技能：")+skillLabelAI(w.steadySkill)+" "+w.steadyAcc+"%");
+  lines.push(weeklySuggestion(w,due));
+  lines.push(wT("（本机生成，不上传、不排名。）","(Generated on this device; nothing uploaded, no ranking.)","（本機生成，唔上傳、唔排名。）"));
+  return lines.join("\n");
+}
+function renderWeekly(){
+  var el=$("weeklyBody");if(!el)return;
+  var p=profile(),w=weeklyStatsFrom(p.activity,p.skills,todayStr()),due=dueNumbers();
+  if(!w.total&&!w.rounds){
+    el.innerHTML='<p style="font-weight:800;font-size:19px;line-height:1.8;margin:0">🌙 '+esc(weeklySuggestion(w,due))+'</p>';
+    return;
+  }
+  var lv=w.topLevel?LEVELS[w.topLevel-1]:null;
+  el.innerHTML='<div class="stat-grid">'
+    +'<div class="card stat-box"><div class="s-num">'+w.days+' / 7</div><div class="s-label">'+esc(wT("今周玩了几日","Days played this week","今週玩咗幾日"))+'</div></div>'
+    +'<div class="card stat-box"><div class="s-num">'+w.correct+' / '+w.total+'</div><div class="s-label">'+esc(wT("首答答对 / 总题数","First answers correct / total","首答啱 / 總題數"))+'</div></div>'
+    +'<div class="card stat-box"><div class="s-num">'+w.rounds+'</div><div class="s-label">'+esc(wT("完成回合","Rounds finished","完成回合"))+'</div></div>'
+    +'</div>'
+    +(lv?'<p style="font-weight:800;font-size:19px;line-height:1.8;margin:14px 0 0">🎯 '+esc(wT("练得最多：","Most practised: ","練得最多：")+lv.name+wT("（数字 "," (numbers ","（數字 ")+lv.range[0]+"–"+lv.range[1]+"）")+'</p>':"")
+    +(w.steadySkill?'<p style="font-weight:800;font-size:19px;line-height:1.8;margin:6px 0 0">🌟 '+esc(wT("累积最稳阵技能：","Steadiest skill so far: ","累計最穩陣技能：")+skillLabelAI(w.steadySkill)+" "+w.steadyAcc+"%")+'</p>':"")
+    +'<p style="font-weight:800;font-size:19px;line-height:1.8;margin:6px 0 0">👨‍👩‍👧 '+esc(weeklySuggestion(w,due))+'</p>';
+}
 function renderParent(){
   var p=profile();
   $("parentChildPill").textContent=p.avatar+" "+p.name+" 嘅學習報告";
@@ -3014,7 +3107,7 @@ function renderParent(){
   $("statStars").textContent=p.achievementStars!==undefined?p.achievementStars:p.lifetimeStars;
   if($("parentPraiseInput"))$("parentPraiseInput").value=p.parentPraise||"";
   if($("teacherLevel"))$("teacherLevel").value=String(p.currentLevel||1);
-  renderAbility();renderPilot();
+  renderWeekly();renderAbility();renderPilot();
   $("masteryList").innerHTML=LEVELS.map(function(lv){
     var st=p.levelStats[lv.id],acc=st.total?Math.round(st.correct/st.total*100):0;
     return '<div class="mastery-row"><span>'+lv.emoji+" "+lv.name.split("·")[1].trim()+'</span>'
@@ -3317,12 +3410,13 @@ function skillForType(type){
   if(type==="spell")return"spelling";
   return"numberSense";
 }
-function recordActivity(correct,hints,isRound){
+function recordActivity(correct,hints,isRound,level){
   var p=profile(),t=todayStr();
   if(!p.activity)p.activity={};
-  var a=p.activity[t]||{total:0,correct:0,hints:0,rounds:0};
+  var a=p.activity[t]||{total:0,correct:0,hints:0,rounds:0,levels:{}};
+  if(!a.levels)a.levels={};
   if(isRound)a.rounds++;
-  else{a.total++;if(correct)a.correct++;a.hints+=(hints||0)}
+  else{a.total++;if(correct)a.correct++;a.hints+=(hints||0);if(level>=1&&level<=4)a.levels[level]=(a.levels[level]||0)+1}
   p.activity[t]=a;
 }
 function recordSkill(skill,correct,hints){
@@ -4130,6 +4224,20 @@ function bindEvents(){
     }
   });
 
+  $("copyWeeklyBtn").addEventListener("click",function(){
+    var text=buildWeeklyText();
+    $("weeklyText").value=text;
+    var done=function(){toast(trText("📋 週報已複製，可以貼俾老師或家人啦！"))};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){
+        $("weeklyText").select();
+        try{document.execCommand("copy");done()}catch(e){toast(trText("週報已顯示喺下面，長按複製啦 📋"))}
+      });
+    }else{
+      $("weeklyText").select();
+      try{document.execCommand("copy");done()}catch(e){toast(trText("週報已顯示喺下面，長按複製啦 📋"))}
+    }
+  });
   $("exportBtn").addEventListener("click",downloadExport);
   $("copyBackupBtn").addEventListener("click",function(){
     var text=JSON.stringify(exportPayload(),null,2);
@@ -4229,7 +4337,7 @@ try{var _u=JSON.parse(window.localStorage.getItem(UI_KEY)||"{}");if(["zh-Hant","
 var advancedUnlocked=false,lastAIAnalysis=null,lastAIPractice=[],pendingAgentPayload=null;
 function saveUiPrefs(){try{window.localStorage.setItem(UI_KEY,JSON.stringify(uiPrefs))}catch(e){}}
 function uiLang(){return uiPrefs.lang}
-var SIMP_MAP={"樂":"乐","園":"园","數":"数","探":"探","險":"险","廣":"广","東":"东","話":"话","語":"语","聽":"听","讀":"读","寫":"写","學":"学","習":"习","練":"练","錯":"错","對":"对","個":"个","們":"们","這":"这","裡":"里","裏":"里","還":"还","會":"会","開":"开","關":"关","閉":"闭","選":"选","擇":"择","項":"项","題":"题","目":"目","顯":"显","示":"示","時":"时","間":"间","長":"长","短":"短","級":"级","別":"别","類":"类","別":"别","應":"应","該":"该","讓":"让","給":"给","後":"后","前":"前","進":"进","遠":"远","近":"近","點":"点","擊":"击","撳":"点","掣":"按钮","嘅":"的","唔":"不","咗":"了","喺":"在","吓":"一下","啦":"啦","呀":"呀","嘢":"东西","邊":"边","個":"个","邊個":"哪个","點解":"为什么","點樣":"怎样","幾多":"多少","幾":"几","多":"多","少":"少","啲":"些","攰":"累","唸":"读","講":"讲","睇":"看","揀":"选","搵":"找","攞":"拿","畀":"给","俾":"给","同":"和","一齊":"一起","而家":"现在","今日":"今天","聽日":"明天","尋日":"昨天","陣間":"等一下","等陣":"等一下","慢慢":"慢慢","唔使":"不用","唔好":"不要","唔會":"不会","唔係":"不是","係":"是","冇":"没有","有啲":"有点","好叻":"很棒","叻":"棒","醒":"聪明","勁":"厉害","靚":"漂亮","細":"小","大":"大","新":"新","舊":"旧","真":"真","假":"假","免費":"免费","付費":"付费","廣告":"广告","無廣告":"无广告","家長":"家长","老師":"老师","小朋友":"小朋友","學童":"学童","兒童":"儿童","專區":"专区","設定":"设置","休息":"休息","首頁":"首页","返":"回","去":"去","嚟":"来","出":"出","入":"入","上":"上","下":"下","左":"左","右":"右","中":"中","內":"内","外":"外","滿":"满","空":"空","齊":"齐","集":"集","收":"收","藏":"藏","卡":"卡","地圖":"地图","旅程":"旅程","動物":"动物","小鎮":"小镇","徽章":"徽章","獎勵":"奖励","成就":"成就","星":"星","魔法":"魔法","幣":"币","領養":"领养","餵食":"喂食","佈置":"布置","故事":"故事","親子":"亲子","合作":"合作","生活":"生活","任務":"任务","香港":"香港","價錢":"价钱","樓層":"楼层","巴士":"巴士","號碼":"号码","能力":"能力","試點":"试点","趨勢":"趋势","工作紙":"工作纸","教材":"教材","列印":"打印","匯出":"导出","匯入":"导入","還原":"还原","預覽":"预览","確認":"确认","取消":"取消","儲存":"保存","刪除":"删除","新增":"新增","建立":"建立","檔案":"档案","報告":"报告","摘要":"摘要","複製":"复制","分享":"分享","準確率":"准确率","總":"总","答題":"答题","掌握":"掌握","易錯":"易错","追蹤":"追踪","清單":"清单","特訓":"特训","診斷":"诊断","原因":"原因","重溫":"复习","到期":"到期","開始":"开始","繼續":"继续","完成":"完成","回合":"回合","連勝":"连胜","提示":"提示","幫助":"帮助","自己":"自己","試吓":"试试","護眼":"护眼","柔和":"柔和","活力":"活力","主題":"主题","視覺":"视觉","濾光":"滤光","讀寫":"读写","障礙":"障碍","支援":"支援","音節":"音节","分色":"分色","字距":"字距","行距":"行距","遮罩":"遮罩","顏色":"颜色","專注":"专注","模式":"模式","減少":"减少","動畫":"动画","低效能":"低效能","開關":"开关","掃描":"扫描","停留":"停留","選擇":"选择","情緒":"情绪","專注力":"专注力","無挫敗":"无挫败","漸隱":"渐隐","引導":"引导","電子":"电子","音效":"音效","發音":"发音","語速":"语速","選項":"选项","數量":"数量","微休息":"微休息","提醒":"提醒","檢查":"检查","裝置":"设备","麥克風":"麦克风","權限":"权限","狀態":"状态","診斷":"诊断","慶祝":"庆祝","跳過":"跳过","讚賞":"赞赏","預設":"预设","顯示":"显示","快速":"快速","回饋":"反馈","難度":"难度","投入":"投入","需要":"需要","足夠":"足够","太易":"太易","太難":"太难","啱啱好":"刚刚好","輕鬆":"轻松","鞏固":"巩固","建議":"建议","分析":"分析","預測":"预测","估算":"估算","計劃":"计划","未來":"未来","下一步":"下一步","練習":"练习","針對":"针对","產品":"产品","比較":"比较","功能":"功能","易用":"易用","私隱":"隐私","定位":"定位","強項":"强项","缺口":"缺口","價格":"价格","變現":"变现","本地":"本地","雲端":"云端","上傳":"上传","後端":"后端","匿名":"匿名","聚合":"聚合","資料":"资料","姓名":"姓名","原始":"原始","個人":"个人","教學":"教学","唔作":"不作","驗證":"验证","答案":"答案","失敗":"失败","降級":"降级","連線":"连接","測試":"测试","申請":"申请","輸入":"输入","安全":"安全","費用":"费用","自付":"自付","額度":"额度","用完":"用完","彈":"弹","升級":"升级","硬件":"硬件","模型":"模型","大小":"大小","完全":"完全","主流":"主流","推薦":"推荐","清單":"清单","逐步":"逐步","估計":"估计","供應商":"供应商","一般":"一般","進階":"进阶","切換":"切换","記住":"记住","大字":"大字","少步驟":"少步骤","一次":"一次","件事":"件事","專業":"专业","齊全":"齐全","入口":"入口","保護":"保护","誤入":"误入","寬鬆":"宽松","吸引":"吸引","呼吸":"呼吸","空間":"空间","層次":"层次","分明":"分明","重點":"重点","分組":"分组","收起":"收起","固定":"固定","頂欄":"顶栏","底部":"底部","圖示":"图标","導航":"导航","主要":"主要","按鈕":"按钮","正文":"正文","對比":"对比","零":"零","負面":"负面","只升不跌":"只升不跌","名稱":"名称","保留":"保留","優化":"优化","獅子":"狮子","隊長":"队长","元素":"元素","多尺寸":"多尺寸","內嵌":"内嵌","生成":"生成","配色":"配色","介面":"界面","一致":"一致","學習":"学习","程式":"程序","賣":"卖","明示":"明示","就緒":"就绪","相對":"相对","路徑":"路径","離線":"离线","可用":"可用","外部":"外部","依賴":"依赖","用戶":"用户","主動":"主动","無障礙":"无障碍","標籤":"标签","單一":"单一","仍":"仍","舊進度":"旧进度","自動":"自动","遷移":"迁移","全部":"全部","原有":"原有","四級":"四级","六題型":"六题型","三語":"三语","跟讀":"跟读","十格陣":"十格阵","位值":"位值","積木":"积木","收藏":"收藏","多檔案":"多档案","智能":"智能","錯因":"错因","三階":"三阶","匯出匯入":"导出导入","逐項":"逐项","實測":"实测","假":"假","傳送":"传送","手機":"手机","平板":"平板","桌面":"桌面","版面":"版面","請求":"请求","未用":"未用","時":"时"};
+var SIMP_MAP={"樂":"乐","園":"园","數":"数","探":"探","險":"险","廣":"广","東":"东","話":"话","語":"语","聽":"听","讀":"读","寫":"写","學":"学","習":"习","練":"练","錯":"错","對":"对","個":"个","們":"们","這":"这","裡":"里","裏":"里","還":"还","會":"会","開":"开","關":"关","閉":"闭","選":"选","擇":"择","項":"项","題":"题","目":"目","顯":"显","示":"示","時":"时","間":"间","長":"长","短":"短","級":"级","別":"别","類":"类","別":"别","應":"应","該":"该","讓":"让","給":"给","後":"后","前":"前","進":"进","遠":"远","近":"近","點":"点","擊":"击","撳":"点","掣":"按钮","嘅":"的","唔":"不","咗":"了","喺":"在","吓":"一下","啦":"啦","呀":"呀","嘢":"东西","邊":"边","個":"个","邊個":"哪个","點解":"为什么","點樣":"怎样","幾多":"多少","幾":"几","多":"多","少":"少","啲":"些","攰":"累","唸":"读","講":"讲","睇":"看","揀":"选","搵":"找","攞":"拿","畀":"给","俾":"给","同":"和","一齊":"一起","而家":"现在","今日":"今天","聽日":"明天","尋日":"昨天","陣間":"等一下","等陣":"等一下","慢慢":"慢慢","唔使":"不用","唔好":"不要","唔會":"不会","唔係":"不是","係":"是","冇":"没有","有啲":"有点","好叻":"很棒","叻":"棒","醒":"聪明","勁":"厉害","靚":"漂亮","細":"小","大":"大","新":"新","舊":"旧","真":"真","假":"假","免費":"免费","付費":"付费","廣告":"广告","無廣告":"无广告","家長":"家长","週":"周","報":"报","穩陣":"稳阵","陪練":"陪练","裝置":"装置","老師":"老师","小朋友":"小朋友","學童":"学童","兒童":"儿童","專區":"专区","設定":"设置","休息":"休息","首頁":"首页","返":"回","去":"去","嚟":"来","出":"出","入":"入","上":"上","下":"下","左":"左","右":"右","中":"中","內":"内","外":"外","滿":"满","空":"空","齊":"齐","集":"集","收":"收","藏":"藏","卡":"卡","地圖":"地图","旅程":"旅程","動物":"动物","小鎮":"小镇","徽章":"徽章","獎勵":"奖励","成就":"成就","星":"星","魔法":"魔法","幣":"币","領養":"领养","餵食":"喂食","佈置":"布置","故事":"故事","親子":"亲子","合作":"合作","生活":"生活","任務":"任务","香港":"香港","價錢":"价钱","樓層":"楼层","巴士":"巴士","號碼":"号码","能力":"能力","試點":"试点","趨勢":"趋势","工作紙":"工作纸","教材":"教材","列印":"打印","匯出":"导出","匯入":"导入","還原":"还原","預覽":"预览","確認":"确认","取消":"取消","儲存":"保存","刪除":"删除","新增":"新增","建立":"建立","檔案":"档案","報告":"报告","摘要":"摘要","複製":"复制","分享":"分享","準確率":"准确率","總":"总","答題":"答题","掌握":"掌握","易錯":"易错","追蹤":"追踪","清單":"清单","特訓":"特训","診斷":"诊断","原因":"原因","重溫":"复习","到期":"到期","開始":"开始","繼續":"继续","完成":"完成","回合":"回合","連勝":"连胜","提示":"提示","幫助":"帮助","自己":"自己","試吓":"试试","護眼":"护眼","柔和":"柔和","活力":"活力","主題":"主题","視覺":"视觉","濾光":"滤光","讀寫":"读写","障礙":"障碍","支援":"支援","音節":"音节","分色":"分色","字距":"字距","行距":"行距","遮罩":"遮罩","顏色":"颜色","專注":"专注","模式":"模式","減少":"减少","動畫":"动画","低效能":"低效能","開關":"开关","掃描":"扫描","停留":"停留","選擇":"选择","情緒":"情绪","專注力":"专注力","無挫敗":"无挫败","漸隱":"渐隐","引導":"引导","電子":"电子","音效":"音效","發音":"发音","語速":"语速","選項":"选项","數量":"数量","微休息":"微休息","提醒":"提醒","檢查":"检查","裝置":"设备","麥克風":"麦克风","權限":"权限","狀態":"状态","診斷":"诊断","慶祝":"庆祝","跳過":"跳过","讚賞":"赞赏","預設":"预设","顯示":"显示","快速":"快速","回饋":"反馈","難度":"难度","投入":"投入","需要":"需要","足夠":"足够","太易":"太易","太難":"太难","啱啱好":"刚刚好","輕鬆":"轻松","鞏固":"巩固","建議":"建议","分析":"分析","預測":"预测","估算":"估算","計劃":"计划","未來":"未来","下一步":"下一步","練習":"练习","針對":"针对","產品":"产品","比較":"比较","功能":"功能","易用":"易用","私隱":"隐私","定位":"定位","強項":"强项","缺口":"缺口","價格":"价格","變現":"变现","本地":"本地","雲端":"云端","上傳":"上传","後端":"后端","匿名":"匿名","聚合":"聚合","資料":"资料","姓名":"姓名","原始":"原始","個人":"个人","教學":"教学","唔作":"不作","驗證":"验证","答案":"答案","失敗":"失败","降級":"降级","連線":"连接","測試":"测试","申請":"申请","輸入":"输入","安全":"安全","費用":"费用","自付":"自付","額度":"额度","用完":"用完","彈":"弹","升級":"升级","硬件":"硬件","模型":"模型","大小":"大小","完全":"完全","主流":"主流","推薦":"推荐","清單":"清单","逐步":"逐步","估計":"估计","供應商":"供应商","一般":"一般","進階":"进阶","切換":"切换","記住":"记住","大字":"大字","少步驟":"少步骤","一次":"一次","件事":"件事","專業":"专业","齊全":"齐全","入口":"入口","保護":"保护","誤入":"误入","寬鬆":"宽松","吸引":"吸引","呼吸":"呼吸","空間":"空间","層次":"层次","分明":"分明","重點":"重点","分組":"分组","收起":"收起","固定":"固定","頂欄":"顶栏","底部":"底部","圖示":"图标","導航":"导航","主要":"主要","按鈕":"按钮","正文":"正文","對比":"对比","零":"零","負面":"负面","只升不跌":"只升不跌","名稱":"名称","保留":"保留","優化":"优化","獅子":"狮子","隊長":"队长","元素":"元素","多尺寸":"多尺寸","內嵌":"内嵌","生成":"生成","配色":"配色","介面":"界面","一致":"一致","學習":"学习","程式":"程序","賣":"卖","明示":"明示","就緒":"就绪","相對":"相对","路徑":"路径","離線":"离线","可用":"可用","外部":"外部","依賴":"依赖","用戶":"用户","主動":"主动","無障礙":"无障碍","標籤":"标签","單一":"单一","仍":"仍","舊進度":"旧进度","自動":"自动","遷移":"迁移","全部":"全部","原有":"原有","四級":"四级","六題型":"六题型","三語":"三语","跟讀":"跟读","十格陣":"十格阵","位值":"位值","積木":"积木","收藏":"收藏","多檔案":"多档案","智能":"智能","錯因":"错因","三階":"三阶","匯出匯入":"导出导入","逐項":"逐项","實測":"实测","假":"假","傳送":"传送","手機":"手机","平板":"平板","桌面":"桌面","版面":"版面","請求":"请求","未用":"未用","時":"时"};
 var SIMP_KEYS=Object.keys(SIMP_MAP).sort(function(a,b){return b.length-a.length});
 function toSimplified(s){
   var out=String(s);
@@ -4313,7 +4421,7 @@ var EN_MAP=[
 ["進度已還原，成就星、魔法幣、收藏卡同徽章返晒嚟啦！","Progress restored — stars, coins, cards and badges are back!"],
 ["你好呀，","Hello,"],["一齊探險啦","let's explore together"],["已經有 4 位小朋友啦","There are already 4 children"],["儲存","Save"],["已儲存","Saved"],["家長讚賞已儲存。","Parent praise saved."],["試點計劃已儲存，趨勢會按呢位學童自己嘅紀錄顯示。","Pilot plan saved. Trends use only this child's records."],
 ["工作紙連答案頁已生成。","Worksheet and answer page created."],["數字卡已生成。","Number cards created."],["教材已生成。","Materials created."],
-["完成 5 題就好叻啦","finishing 5 questions is wonderful"],["完成 3 題就好叻啦","finishing 3 questions is wonderful"],["輕鬆模式","Gentle mode"],["到期重溫","review due"],["未開始探險","Not started yet"],["掌握度","Mastery"],["答咗","answered"],["已點亮","Lit"],["唔排名唔限時","no ranking, no timer"],["已收集","Collected"],["張","cards"],["魔法幣","Magic coins"],["領養／餵食／佈置","adopt / feed / decorate"],["今日寶箱已開","Today's chest opened"],["今日完成","Finish today"],["開寶箱攞","to open the chest for"],["粒成就星同魔法幣","achievement stars and magic coins"],["仲差","Only"],["題就開到寶箱","questions to open the chest"],["去地圖補玩","Practise on the map"],["集齊","Collect all"],["就點亮","to light it up"],["無廣告","No ads"],["兒童／SEN 學習程式唔賣廣告","No advertising in this children/SEN learning app"],["一般模式","General mode"],["進階模式","Advanced mode"],["語言","Language"],["模式","Mode"]
+["完成 5 題就好叻啦","finishing 5 questions is wonderful"],["完成 3 題就好叻啦","finishing 3 questions is wonderful"],["輕鬆模式","Gentle mode"],["到期重溫","review due"],["未開始探險","Not started yet"],["掌握度","Mastery"],["答咗","answered"],["已點亮","Lit"],["唔排名唔限時","no ranking, no timer"],["已收集","Collected"],["張","cards"],["魔法幣","Magic coins"],["領養／餵食／佈置","adopt / feed / decorate"],["今日寶箱已開","Today's chest opened"],["今日完成","Finish today"],["開寶箱攞","to open the chest for"],["粒成就星同魔法幣","achievement stars and magic coins"],["仲差","Only"],["題就開到寶箱","questions to open the chest"],["去地圖補玩","Practise on the map"],["集齊","Collect all"],["就點亮","to light it up"],["無廣告","No ads"],["兒童／SEN 學習程式唔賣廣告","No advertising in this children/SEN learning app"],["家長一分鐘週報（最近 7 日）","One-minute parent weekly report (last 7 days)"],["一分鐘週報","One-minute weekly report"],["一鍵複製週報","Copy weekly report"],["週報已複製，可以貼俾老師或家人啦！","Weekly report copied — paste it to a teacher or family member!"],["週報已顯示喺下面，長按複製啦","The weekly report is shown below; long-press to copy"],["家長一分鐘週報文字","One-minute parent weekly report text"],["撳上面個掣，週報文字會喺呢度出現，方便複製分享俾老師或家人。","Tap the button above and the weekly report will appear here to copy and share."],["一眼睇到今週玩咗幾日、練咗乜、邊度穩陣同下一步點陪練。全部喺呢部裝置本機計，唔上傳、唔排名、唔同其他小朋友比較。","See at a glance how many days they played this week, what they practised, what is steady, and one gentle next step. Worked out on this device only — nothing uploaded, no ranking, no comparison with other children."],["一般模式","General mode"],["進階模式","Advanced mode"],["語言","Language"],["模式","Mode"]
 ];
 var EN_SORTED=EN_MAP.slice().sort(function(a,b){return b[0].length-a[0].length});
 function toEnglish(s){
@@ -4374,6 +4482,7 @@ function applyLanguage(){
   document.querySelectorAll("[data-ui-lang]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-ui-lang")===uiPrefs.lang?"true":"false")});
   if(uiPrefs.lang==="zh-Hant")restoreOriginalText(document.body);else{restoreOriginalText(document.body);translateNode(document.body)}
   var parentVisible=$("parentScreen")&&!$("parentScreen").classList.contains("hidden");
+  if(parentVisible&&typeof renderWeekly==="function")renderWeekly();
   if(parentVisible&&typeof renderAIAnalysis==="function")renderAIAnalysis();
   if(parentVisible&&typeof renderAgentSlots==="function")renderAgentSlots(false);
   if(parentVisible&&typeof renderComparison==="function")renderComparison();
@@ -5065,7 +5174,7 @@ body.reduce-motion .balance-pan{transition:none}
 /* ===== 更多玩法＋家長進階 =====
    全部收埋喺「更多玩法」同家長進階區；兒童首頁唔加嘢。舊進度沿用同一儲存 key，more 欄位自動補上。
    零外部請求：只有喺 GitHub Pages（*.github.io）先溫和檢查同源 version.json，失敗靜靜哋算。 */
-var APP_VERSION="2.0.0";
+var APP_VERSION="2.1.0";
 var MORE_PREF_KEY="numberAdventurePark_more_v1";
 function morePrefs(){
   try{return Object.assign({skippedVersion:"",mutedDate:"",guideSeen:false},JSON.parse(window.localStorage.getItem(MORE_PREF_KEY)||"{}"))}catch(e){return{skippedVersion:"",mutedDate:"",guideSeen:false}}
